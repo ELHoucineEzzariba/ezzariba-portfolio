@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowUpRight, Code2, ExternalLink } from "lucide-react";
 import { ProjectStack } from "@/components/ProjectStack";
 import { Reveal, SectionTitle } from "@/components/Reveal";
@@ -10,21 +9,10 @@ import { MagicCard } from "@/components/ui/magic-card";
 import { otherProjects } from "@/data/projects";
 import { SITE, translations, type Language } from "@/data/site";
 
-type Filter = "all" | "ai" | "data" | "software" | "frontend";
-
-const categoryProjects: Record<Exclude<Filter, "all">, string[]> = {
-  ai: ["novavoice"],
-  data: ["novavoice", "novacrm", "dexscope"],
-  software: ["dexscope", "novachat", "elpolloloco"],
-  frontend: ["cinenova", "novadrive", "nova-ai-builder", "speedytl"],
-};
-
 const iconLink = "inline-flex size-11 items-center justify-center rounded-xl text-secondary transition-colors hover:bg-raised hover:text-accent";
 
 export function FeaturedProjects({ lang }: { lang: Language }) {
   const t = translations[lang].work;
-  const [filter, setFilter] = useState<Filter>("all");
-  const visible = otherProjects.filter((project) => filter === "all" || categoryProjects[filter].includes(project.id));
 
   return (
     <section id="work">
@@ -34,26 +22,16 @@ export function FeaturedProjects({ lang }: { lang: Language }) {
         <ProjectStack lang={lang} />
 
         <div id="projects" className="scroll-mt-28 mt-28 md:mt-40">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-            <h3 className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">{t.more}</h3>
-            <div className="-ml-3 flex flex-wrap gap-1 md:ml-0" role="group" aria-label={t.filterLabel}>
-              {(Object.keys(t.filters) as Filter[]).map((key) => (
-                <button key={key} type="button" onClick={() => setFilter(key)} aria-pressed={filter === key} className="choice">{t.filters[key]}</button>
-              ))}
-            </div>
-          </div>
+          <h3 className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-4xl">{t.more}</h3>
 
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {visible.map((project, index) => (
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+              {otherProjects.map((project, index) => (
                 <motion.li
-                  layout
                   key={project.id}
                   initial={{ opacity: 0, y: 32 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
                   viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.45, delay: (index % 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.45, delay: (index % 2) * 0.07, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <MagicCard gradientSize={260} gradientFrom="#ff6b35" gradientTo="#2447d8" gradientColor="#ff6b35" gradientOpacity={0.12} className="h-full rounded-2xl [--background:#ffffff]">
                     {project.image && (
@@ -75,7 +53,6 @@ export function FeaturedProjects({ lang }: { lang: Language }) {
                   </MagicCard>
                 </motion.li>
               ))}
-            </AnimatePresence>
           </ul>
 
           <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" className="text-link mt-8 inline-flex min-h-11 items-center gap-1">

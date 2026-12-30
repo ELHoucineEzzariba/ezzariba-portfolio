@@ -15,7 +15,6 @@ const looks: Record<string, string> = {
   clubos: "on-dark bg-[#2447d8] [--accent:#ffffff] [--accent-hover:#e4e9f8] [--secondary:#e2e8ff] [--muted:#d3dcff] [--surface:#3459ec]",
   novalearn: "on-light bg-pop [--accent:#0a102e] [--accent-hover:#1f2a63] [--secondary:#24120a] [--muted:#3d1d0f] [--line:rgb(13_20_51/0.25)] [--surface:#ffd8c8]",
   tactiq: "on-dark bg-[#0b3d2b] [--accent:#31e981] [--accent-hover:#6cf2a6] [--on-accent:#06251a] [--secondary:#c5e3d6] [--muted:#a6cdbc] [--surface:#125a40]",
-  novaflow: "on-dark bg-[#0a102e] [--accent:#8ea6ff] [--accent-hover:#b0c1ff]",
 };
 
 type CardProps = { project: Project; index: number; progress: MotionValue<number>; lang: Language };

@@ -28,8 +28,7 @@ type Copy = {
     title: string; subtitle: string;
     challenge: string; solution: string; contribution: string; evidence: string; stack: string;
     liveDemo: string; sourceCode: string; screenshotOf: string;
-    more: string; filterLabel: string; allRepos: string;
-    filters: { all: string; ai: string; data: string; software: string; frontend: string };
+    more: string; allRepos: string;
   };
   access: { title: string; note: string; choose: string; none: string };
   skills: { title: string; subtitle: string; groups: Pair[] };
@@ -79,7 +78,7 @@ export const translations: Record<Language, Copy> = {
         { label: "Verfügbar", value: "Bis zu 20 Stunden pro Woche, Homeoffice möglich" },
       ],
       stats: [
-        { value: 13, label: "eigene Projekte" },
+        { value: 7, label: "eigene Projekte" },
         { value: 5, label: "Städte in zwei Ländern" },
         { value: 4, label: "Sprachen" },
       ],
@@ -93,7 +92,7 @@ export const translations: Record<Language, Copy> = {
       ],
     },
     work: {
-      title: "Vier Projekte im Detail",
+      title: "Drei Projekte im Detail",
       subtitle: "Eigene Projekte neben dem Studium. Bei jedem steht dabei, womit es gebaut ist und wie weit es ist.",
       challenge: "Ausgangslage",
       solution: "Lösung",
@@ -104,9 +103,7 @@ export const translations: Record<Language, Copy> = {
       sourceCode: "Quellcode",
       screenshotOf: "Screenshot von",
       more: "Weitere Projekte",
-      filterLabel: "Projekte filtern",
       allRepos: "Alle Repositories auf GitHub",
-      filters: { all: "Alle", ai: "KI", data: "Daten", software: "Software", frontend: "Frontend" },
     },
     access: {
       title: "Wer sieht was im Verein?",
@@ -199,7 +196,7 @@ export const translations: Record<Language, Copy> = {
         { label: "Available", value: "Up to 20 hours per week, remote work possible" },
       ],
       stats: [
-        { value: 13, label: "projects of my own" },
+        { value: 7, label: "projects of my own" },
         { value: 5, label: "cities in two countries" },
         { value: 4, label: "languages" },
       ],
@@ -213,7 +210,7 @@ export const translations: Record<Language, Copy> = {
       ],
     },
     work: {
-      title: "Four projects in detail",
+      title: "Three projects in detail",
       subtitle: "My own projects alongside my studies. Each one states what it is built with and how far along it is.",
       challenge: "Starting point",
       solution: "Solution",
@@ -224,9 +221,7 @@ export const translations: Record<Language, Copy> = {
       sourceCode: "Source code",
       screenshotOf: "Screenshot of",
       more: "More projects",
-      filterLabel: "Filter projects",
       allRepos: "All repositories on GitHub",
-      filters: { all: "All", ai: "AI", data: "Data", software: "Software", frontend: "Frontend" },
     },
     access: {
       title: "Who sees what in the club?",
