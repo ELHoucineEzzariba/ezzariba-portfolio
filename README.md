@@ -21,8 +21,10 @@ npm run dev
 | `src/data/projects.ts` | Die vier kleineren Projekte und die Bilder im Ring |
 | `src/data/access.ts` | Leserechte aus ClubOS |
 | `src/components/Ring.tsx` | Der 3D-Ring |
-| `src/components/Buehnen.tsx` | Stimmt so, Wo hakt’s?, TactiQ und ClubOS zum Ausprobieren |
+| `src/components/Buehnen.tsx` | Stimmt so, Wo hakt’s?, Reicht das?, TactiQ und ClubOS zum Ausprobieren |
 | `src/components/Murmeln.tsx` | Zeichnet die Murmeln von Wo hakt’s? |
+| `src/components/Verlaeufe.tsx` | Zeichnet die 100 Verläufe von Reicht das? |
+| `public/reichtdas.json` | Echte Ergebnisse aus Reicht das? für sieben Eröffnungsmonate |
 | `public/wohakts.json` | Drei echte Durchläufe aus Wo hakt’s?: heute, eine Person mehr, zwei mehr |
 | `src/app/globals.css` | Farben, Schrift und Layout |
 

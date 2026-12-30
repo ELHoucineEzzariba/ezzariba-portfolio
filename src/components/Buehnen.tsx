@@ -6,6 +6,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { accessRules, roles, type Role } from "@/data/access";
 import type { Copy, Language } from "@/data/site";
 import { Murmeln } from "./Murmeln";
+import { Verlaeufe } from "./Verlaeufe";
 
 function Fakten({ punkte, details, children }: { punkte: string[]; details: string; children?: ReactNode }) {
   return (
@@ -97,6 +98,46 @@ export function WoHakts({ t }: { t: Copy["woHakts"] }) {
         <div className="legende">
           <p>{t.legende}</p>
           <button type="button" onClick={() => setLaeuft(!laeuft)}>{laeuft ? t.anhalten : t.weiter}</button>
+        </div>
+      </div>
+      <Fakten punkte={t.punkte} details={t.details} />
+    </article>
+  );
+}
+
+/* Reicht das? */
+
+/** So oft von 100 Mal reicht das Geld, je nach Eröffnung von April bis Oktober. Ergebnisse aus dem Projekt. */
+const REICHT = [88, 82, 72, 56, 32, 11, 2];
+
+export function ReichtDas({ t }: { t: Copy["reichtDas"] }) {
+  const [fall, setFall] = useState(2);
+  const ruhig = useReducedMotion();
+  const gut = REICHT[fall]!;
+  const monat = t.monate[fall]!;
+
+  return (
+    <article className="projekt" id="reichtdas" aria-labelledby="reichtdas-titel">
+      <div className="einleitung">
+        <h2 id="reichtdas-titel">{t.titel}</h2>
+        <p>{t.text}</p>
+      </div>
+      <div className="buehne reichtdas">
+        <div className="stand">
+          <div>
+            <strong>{t.von(gut)}</strong>
+            <p>{t.satz}</p>
+          </div>
+          <div className="schieber">
+            <label htmlFor="eroeffnung">{t.eroeffnung}</label>
+            <output htmlFor="eroeffnung">{monat}</output>
+            <input id="eroeffnung" type="range" min={0} max={REICHT.length - 1} step={1} value={fall} aria-valuetext={`${monat}, ${t.von(gut)} ${t.satz}`} onChange={(e) => setFall(+e.target.value)} />
+          </div>
+        </div>
+        <Verlaeufe fall={fall} ruhig={!!ruhig} bild={t.bild(100 - gut)} />
+        <div className="unten">
+          <ol aria-hidden="true">{t.achse.map((m) => <li key={m}>{m}</li>)}</ol>
+          <p>{t.legende}</p>
         </div>
       </div>
       <Fakten punkte={t.punkte} details={t.details} />
