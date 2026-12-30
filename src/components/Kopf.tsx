@@ -1,47 +1,42 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { SITE, type Copy, type Language } from "@/data/site";
-import { Karo } from "./Karo";
+import { Ring } from "./Ring";
 
 const ZIELE = ["projekte", "koennen", "werdegang", "kontakt"] as const;
 
 export function Navigation({ t, lang, onLang }: { t: Copy; lang: Language; onLang: (l: Language) => void }) {
   const [offen, setOffen] = useState(false);
   return (
-    <header className="nav" onKeyDown={(e) => e.key === "Escape" && setOffen(false)}>
-      <div className="rand">
-        <a href="#main-content" className="name">{SITE.name}</a>
-        <nav id="hauptmenue" data-offen={offen || undefined}>
-          {ZIELE.map((z) => <a key={z} href={`#${z}`} onClick={() => setOffen(false)}>{t.nav[z]}</a>)}
-        </nav>
-        <div className="sprache" role="group" aria-label={t.nav.sprache}>
-          {(["de", "en"] as const).map((l) => (
-            <button key={l} type="button" aria-label={l === "de" ? "Deutsch" : "English"} aria-pressed={lang === l} onClick={() => onLang(l)}>{l.toUpperCase()}</button>
-          ))}
-        </div>
-        <button type="button" className="menueknopf" aria-expanded={offen} aria-controls="hauptmenue" onClick={() => setOffen(!offen)}>{t.nav.menue}</button>
+    <header className="nav" data-offen={offen || undefined} onKeyDown={(e) => e.key === "Escape" && setOffen(false)}>
+      <a href="#main-content" className="name" onClick={() => setOffen(false)}>Ezzariba</a>
+      <nav id="hauptmenue">
+        {ZIELE.map((z) => <a key={z} href={`#${z}`} onClick={() => setOffen(false)}>{t.nav[z]}</a>)}
+      </nav>
+      <div className="sprache" role="group" aria-label={t.nav.sprache}>
+        {(["de", "en"] as const).map((l) => (
+          <button key={l} type="button" lang={l} aria-label={l === "de" ? "Deutsch" : "English"} aria-pressed={lang === l} onClick={() => onLang(l)}>{l.toUpperCase()}</button>
+        ))}
       </div>
+      <button type="button" className="menueknopf" aria-expanded={offen} aria-controls="hauptmenue" onClick={() => setOffen(!offen)}>{offen ? t.nav.zu : t.nav.menue}</button>
     </header>
   );
 }
 
 export function Hero({ t }: { t: Copy }) {
+  const [bereit, setBereit] = useState(false);
   return (
-    <section className="hero">
-      <div className="rand">
-        <h1><span>{t.hero.zeile1}</span> <span>{t.hero.zeile2}</span></h1>
-        <div className="heldentext">
-          <p>{t.hero.text}</p>
-          <div className="knoepfe">
-            <a className="knopf" href="#projekte">{t.hero.projekte}</a>
-            <a className="textlink" href={SITE.cvUrl} target="_blank" rel="noopener noreferrer">{t.hero.lebenslauf}</a>
-          </div>
+    <section className="hero" data-bereit={bereit || undefined}>
+      <h1><span>El Houcine</span> <span>Ezzariba</span></h1>
+      <Ring ansehen={t.hero.ansehen} onBereit={useCallback(() => setBereit(true), [])} />
+      <div className="heldentext">
+        <p>{t.hero.text} <strong>{t.hero.suche}</strong></p>
+        <div className="knoepfe">
+          <a className="knopf" href="#projekte">{t.hero.projekte}</a>
+          <a className="knopf leise" href={SITE.cvUrl} target="_blank" rel="noopener noreferrer">{t.hero.lebenslauf}</a>
         </div>
-        <div className="foto"><Image src="/profile.png" alt={t.hero.foto} width={443} height={563} priority /></div>
       </div>
-      <Karo reihen={5} fakten={t.karos} />
     </section>
   );
 }

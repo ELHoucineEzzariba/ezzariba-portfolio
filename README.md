@@ -1,10 +1,10 @@
 # Portfolio von El Houcine Ezzariba
 
-Persönliche Website, online unter [ezzariba.com](https://ezzariba.com). Das blaue Karo stammt vom Hemd auf dem Foto und zieht sich als Stoff, Tabelle und Etikett durch die Seite.
+Persönliche Website, online unter [ezzariba.com](https://ezzariba.com). Die Projekte kreisen im Einstieg als 3D-Ring um den Namen, danach hat jedes große Projekt eine bedienbare Bühne.
 
 ## Technik
 
-Next.js 16 als statischer Export, React, TypeScript, eigenes CSS und Motion für die Formationen auf dem Spielfeld.
+Next.js 16 als statischer Export, React, TypeScript, eigenes CSS, Three.js für den Ring und Motion für die Übergänge.
 
 ## Starten
 
@@ -18,9 +18,10 @@ npm run dev
 | Datei | Inhalt |
 |-------|--------|
 | `src/data/site.ts` | Alle Texte auf Deutsch und Englisch, Kontaktdaten, Lebenslauf-Link |
-| `src/data/projects.ts` | Die vier kleineren Projekte |
+| `src/data/projects.ts` | Die vier kleineren Projekte und die Bilder im Ring |
 | `src/data/access.ts` | Leserechte aus ClubOS |
-| `src/components/Karo.tsx` | Der gewebte Stoff |
+| `src/components/Ring.tsx` | Der 3D-Ring |
+| `src/components/Buehnen.tsx` | Stimmt so, TactiQ und ClubOS zum Ausprobieren |
 | `src/app/globals.css` | Farben, Schrift und Layout |
 
 `npm run build` schreibt die fertige Seite nach `out/`. Mehr dazu in [DEPLOYMENT.md](DEPLOYMENT.md).

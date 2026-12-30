@@ -9,7 +9,7 @@ const owner = {
 };
 
 const linkStyle = {
-  color: "#1d4ed8",
+  color: "inherit",
   textDecoration: "underline",
   textUnderlineOffset: "0.2em",
 } as const;
