@@ -21,7 +21,9 @@ npm run dev
 | `src/data/projects.ts` | Die vier kleineren Projekte und die Bilder im Ring |
 | `src/data/access.ts` | Leserechte aus ClubOS |
 | `src/components/Ring.tsx` | Der 3D-Ring |
-| `src/components/Buehnen.tsx` | Stimmt so, TactiQ und ClubOS zum Ausprobieren |
+| `src/components/Buehnen.tsx` | Stimmt so, Wo hakt’s?, TactiQ und ClubOS zum Ausprobieren |
+| `src/components/Murmeln.tsx` | Zeichnet die Murmeln von Wo hakt’s? |
+| `public/wohakts.json` | Drei echte Durchläufe aus Wo hakt’s?: heute, eine Person mehr, zwei mehr |
 | `src/app/globals.css` | Farben, Schrift und Layout |
 
 `npm run build` schreibt die fertige Seite nach `out/`. Mehr dazu in [DEPLOYMENT.md](DEPLOYMENT.md).

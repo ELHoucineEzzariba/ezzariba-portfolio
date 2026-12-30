@@ -12,7 +12,7 @@ export type Project = {
   githubUrl?: string;
 };
 
-/** Die drei großen Projekte haben eigene Bühnen, hier stehen die übrigen. */
+/** Die vier großen Projekte haben eigene Bühnen, hier stehen die übrigen. */
 export const moreProjects: Project[] = [
   {
     id: "elpolloloco",
@@ -70,7 +70,7 @@ export const ringBilder = [
   { bild: "/projects/elpolloloco.webp", ziel: "elpolloloco", name: "El Pollo Loco" },
   { bild: "/projects/clubos-rechte.webp", ziel: "clubos", name: "ClubOS" },
   { bild: "/projects/speedytl.webp", ziel: "speedytl", name: "SpeedyTL" },
-  { bild: "/projects/stimmtso-richtig.webp", ziel: "stimmtso", name: "Stimmt so" },
+  { bild: "/projects/wohakts.webp", ziel: "wohakts", name: "Wo hakt’s?" },
   { bild: "/projects/tactiq-live.webp", ziel: "tactiq", name: "TactiQ" },
   { bild: "/projects/dexscope.webp", ziel: "dexscope", name: "DexScope" },
 ];

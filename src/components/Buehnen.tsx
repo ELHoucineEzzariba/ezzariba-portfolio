@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
 import { accessRules, roles, type Role } from "@/data/access";
 import type { Copy, Language } from "@/data/site";
+import { Murmeln } from "./Murmeln";
 
 function Fakten({ punkte, details, children }: { punkte: string[]; details: string; children?: ReactNode }) {
   return (
@@ -58,6 +59,45 @@ export function StimmtSo({ t }: { t: Copy["stimmtSo"] }) {
           <button type="button" className="knopf dunkel" onClick={() => setEingabe(richtig ? FALSCH : alsText(STEUER))}>{richtig ? t.nochmal : t.loesen}</button>
         </div>
         <p className="probier">{t.probier}</p>
+      </div>
+      <Fakten punkte={t.punkte} details={t.details} />
+    </article>
+  );
+}
+
+/* Wo hakt's? */
+
+const ENGPASS = [2, 4, -1];
+
+export function WoHakts({ t }: { t: Copy["woHakts"] }) {
+  const [stufe, setStufe] = useState(0);
+  const [laeuft, setLaeuft] = useState(true);
+  const ruhig = useReducedMotion();
+  const { dauer, satz, knopf } = t.stufen[stufe]!;
+
+  return (
+    <article className="projekt" id="wohakts" aria-labelledby="wohakts-titel">
+      <div className="einleitung">
+        <h2 id="wohakts-titel">{t.titel}</h2>
+        <p>{t.text}</p>
+      </div>
+      <div className="buehne wohakts">
+        <div className="stand">
+          <div aria-live="polite">
+            <strong aria-label={dauer}>
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span key={dauer} aria-hidden="true" initial={{ y: "70%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: "-70%", opacity: 0 }} transition={{ type: "spring", duration: 0.5, bounce: 0.15 }}>{dauer}</motion.span>
+              </AnimatePresence>
+            </strong>
+            <p>{satz}</p>
+          </div>
+          <button type="button" className="knopf dunkel" onClick={() => setStufe((stufe + 1) % t.stufen.length)}>{knopf}</button>
+        </div>
+        <Murmeln stufe={stufe} engpass={ENGPASS[stufe]!} schritte={t.schritte} bild={t.bild} laeuft={laeuft && !ruhig} ruhig={!!ruhig} />
+        <div className="legende">
+          <p>{t.legende}</p>
+          <button type="button" onClick={() => setLaeuft(!laeuft)}>{laeuft ? t.anhalten : t.weiter}</button>
+        </div>
       </div>
       <Fakten punkte={t.punkte} details={t.details} />
     </article>
