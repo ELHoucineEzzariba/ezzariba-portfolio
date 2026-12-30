@@ -18,9 +18,10 @@ function Knoepfe({ projekt, name, demo, code }: { projekt: string; name: string;
   );
 }
 
-function Fakten({ punkte, details, children }: { punkte: string[]; details: string; children?: ReactNode }) {
+function Fakten({ teil, anteil, punkte, details, children }: { teil: string; anteil: string; punkte: string[]; details: string; children?: ReactNode }) {
   return (
     <div className="fakten">
+      <p className="anteil"><strong>{teil}</strong> {anteil}</p>
       {punkte.map((p) => <p key={p}>{p}</p>)}
       <div>
         <p className="details">{details}</p>
@@ -38,7 +39,7 @@ const FALSCH = "49,30";
 const alsCent = (text: string) => (/^\d{1,7}(,\d{1,2})?$/.test(text.trim()) ? Math.round(parseFloat(text.replace(",", ".")) * 100) : null);
 const alsText = (cent: number) => (cent / 100).toFixed(2).replace(".", ",");
 
-export function StimmtSo({ t, demo, code }: { t: Copy["stimmtSo"]; demo: string; code: string }) {
+export function StimmtSo({ t, demo, code, teil }: { t: Copy["stimmtSo"]; demo: string; code: string; teil: string }) {
   const [eingabe, setEingabe] = useState(FALSCH);
   const cent = alsCent(eingabe);
   const richtig = cent === STEUER;
@@ -71,7 +72,7 @@ export function StimmtSo({ t, demo, code }: { t: Copy["stimmtSo"]; demo: string;
         </div>
         <p className="probier">{t.probier}</p>
       </div>
-      <Fakten punkte={t.punkte} details={t.details}><Knoepfe projekt="stimmt-so" name={t.titel} demo={demo} code={code} /></Fakten>
+      <Fakten teil={teil} anteil={t.anteil} punkte={t.punkte} details={t.details}><Knoepfe projekt="stimmt-so" name={t.titel} demo={demo} code={code} /></Fakten>
     </article>
   );
 }
@@ -80,7 +81,7 @@ export function StimmtSo({ t, demo, code }: { t: Copy["stimmtSo"]; demo: string;
 
 const ENGPASS = [2, 4, -1];
 
-export function WoHakts({ t, demo, code }: { t: Copy["woHakts"]; demo: string; code: string }) {
+export function WoHakts({ t, demo, code, teil }: { t: Copy["woHakts"]; demo: string; code: string; teil: string }) {
   const [stufe, setStufe] = useState(0);
   const [laeuft, setLaeuft] = useState(true);
   const ruhig = useReducedMotion();
@@ -110,7 +111,7 @@ export function WoHakts({ t, demo, code }: { t: Copy["woHakts"]; demo: string; c
           <button type="button" onClick={() => setLaeuft(!laeuft)}>{laeuft ? t.anhalten : t.weiter}</button>
         </div>
       </div>
-      <Fakten punkte={t.punkte} details={t.details}><Knoepfe projekt="wo-hakts" name={t.titel} demo={demo} code={code} /></Fakten>
+      <Fakten teil={teil} anteil={t.anteil} punkte={t.punkte} details={t.details}><Knoepfe projekt="wo-hakts" name={t.titel} demo={demo} code={code} /></Fakten>
     </article>
   );
 }
@@ -120,7 +121,7 @@ export function WoHakts({ t, demo, code }: { t: Copy["woHakts"]; demo: string; c
 /** So oft von 100 Mal reicht das Geld, je nach Eröffnung von April bis Oktober. Ergebnisse aus dem Projekt. */
 const REICHT = [88, 82, 72, 56, 32, 11, 2];
 
-export function ReichtDas({ t, demo, code }: { t: Copy["reichtDas"]; demo: string; code: string }) {
+export function ReichtDas({ t, demo, code, teil }: { t: Copy["reichtDas"]; demo: string; code: string; teil: string }) {
   const [fall, setFall] = useState(2);
   const ruhig = useReducedMotion();
   const gut = REICHT[fall]!;
@@ -150,7 +151,7 @@ export function ReichtDas({ t, demo, code }: { t: Copy["reichtDas"]; demo: strin
           <p>{t.legende}</p>
         </div>
       </div>
-      <Fakten punkte={t.punkte} details={t.details}><Knoepfe projekt="reicht-das" name={t.titel} demo={demo} code={code} /></Fakten>
+      <Fakten teil={teil} anteil={t.anteil} punkte={t.punkte} details={t.details}><Knoepfe projekt="reicht-das" name={t.titel} demo={demo} code={code} /></Fakten>
     </article>
   );
 }
@@ -166,7 +167,7 @@ const FORMATIONEN: Record<string, Punkt[]> = {
 };
 const REICHWEITE = 29;
 
-export function Tactiq({ t, demo, code }: { t: Copy["tactiq"]; demo: string; code: string }) {
+export function Tactiq({ t, demo, code, teil }: { t: Copy["tactiq"]; demo: string; code: string; teil: string }) {
   const ruhig = useReducedMotion();
   const [formation, setFormation] = useState("4-3-3");
   const [spieler, setSpieler] = useState<Punkt[]>(FORMATIONEN["4-3-3"]!);
@@ -239,7 +240,7 @@ export function Tactiq({ t, demo, code }: { t: Copy["tactiq"]; demo: string; cod
         <Image src="/projects/tactiq-live.webp" alt={t.bild} width={1600} height={1000} />
         <Image src="/projects/tactiq-heatmap.webp" alt={t.bild2} width={1600} height={1000} />
       </div>
-      <Fakten punkte={t.punkte} details={t.details}>
+      <Fakten teil={teil} anteil={t.anteil} punkte={t.punkte} details={t.details}>
         <p className="knoepfe">
           <a className="knopf" href="https://tactiq-2y6.pages.dev" target="_blank" rel="noopener noreferrer">{demo}</a>
           <a className="knopf leise" href="https://github.com/ELHoucineEzzariba/TactiQ" target="_blank" rel="noopener noreferrer">{code}</a>
@@ -251,7 +252,7 @@ export function Tactiq({ t, demo, code }: { t: Copy["tactiq"]; demo: string; cod
 
 /* ClubOS */
 
-export function Clubos({ t, lang, demo }: { t: Copy["clubos"]; lang: Language; demo: string }) {
+export function Clubos({ t, lang, demo, teil }: { t: Copy["clubos"]; lang: Language; demo: string; teil: string }) {
   const [rolle, setRolle] = useState<Role>("eltern");
   const sichtbar = accessRules.filter((r) => r.access[rolle]).length;
 
@@ -285,7 +286,7 @@ export function Clubos({ t, lang, demo }: { t: Copy["clubos"]; lang: Language; d
         <Image src="/projects/clubos-trainer.webp" alt={t.bild} width={2000} height={1250} />
         <Image src="/projects/clubos-eltern.webp" alt={t.bild2} width={780} height={1600} />
       </div>
-      <Fakten punkte={t.punkte} details={t.details}>
+      <Fakten teil={teil} anteil={t.anteil} punkte={t.punkte} details={t.details}>
         <p className="knoepfe">
           <a className="knopf" href="https://clubos-verein.vercel.app/demo" target="_blank" rel="noopener noreferrer" aria-label={`${demo}: ${t.titel}`}>{demo}</a>
         </p>

@@ -6,7 +6,7 @@ export const SITE = {
   email: "el.ezzariba@gmail.com",
   githubUrl: "https://github.com/ELHoucineEzzariba",
   linkedinUrl: "https://linkedin.com/in/el-houcine-ezzariba-97593a252",
-  cvUrl: "/El_Houcine_Ezzariba_Lebenslauf.pdf?v=7fe65fab",
+  cvUrl: "/El_Houcine_Ezzariba_Lebenslauf.pdf?v=a533cc42",
 } as const;
 
 const de = {
@@ -25,6 +25,7 @@ const de = {
   },
   demo: "Demo öffnen",
   code: "Quellcode",
+  anteil: "Mein Teil",
   stimmtSo: {
     titel: "Stimmt so",
     falsch: "Stimmt nicht", richtig: "Stimmt so",
@@ -35,6 +36,7 @@ const de = {
     loesen: "Korrigieren", nochmal: "Fehler wieder einbauen",
     bild: "Stimmt so meldet zwei Fehler in einer Beispielrechnung",
     punkte: ["Die Prüfregeln sind reiner TypeScript-Code ohne Oberfläche und mit 47 Tests abgesichert.", "Die Rechnung verlässt den Browser nie. Es gibt keinen Server, der sie speichern könnte."],
+    anteil: "Ich habe das Thema ausgesucht und die App getestet. Dabei fiel mir auf, dass normale PDFs nicht funktionieren und dass man Fehler gleich korrigieren und die Rechnung weitergeben will. Beides ist jetzt drin. Der Code entstand mit Claude.",
     details: "React, TypeScript, Vitest",
   },
   woHakts: {
@@ -50,6 +52,7 @@ const de = {
     anhalten: "Anhalten", weiter: "Weiter",
     bild: "Sechs Röhren, eine je Arbeitsschritt. Volle Röhren sind ein Stau.",
     punkte: ["SQL wertet die Tabelle direkt im Browser aus. Ein Python-Skript rechnet die Kennzahlen unabhängig nach, die Tests vergleichen beide.", "Trifft das Modell den echten Ablauf nicht, macht es keine Vorhersage und sagt das auch."],
+    anteil: "Ich habe das Thema aus mehreren Vorschlägen ausgewählt und das Ergebnis geprüft. Entwurf und Code entstanden mit Claude.",
     details: "SQL, Python, TypeScript, React",
   },
   reichtDas: {
@@ -63,6 +66,7 @@ const de = {
     bild: (n: number) => `100 mögliche Verläufe des Kontos über zwei Jahre. ${n} davon fallen unter null.`,
     legende: "Jede Linie ist eine mögliche Zukunft. Wem das Geld ausgeht, der fällt durch den Boden. Der Laden ist erfunden.",
     punkte: ["Der Plan lässt sich als Excel-Datei mit echten Formeln speichern. In den Tests rechnet ein zweites Programm jede Zelle nach.", "Kredit, Vorsteuer und Umsatzsteuer laufen Monat für Monat mit. Wie stark die Zahlen schwanken, ist eine Annahme, und das steht auch dort."],
+    anteil: "Das Thema kenne ich aus meiner Arbeit als Gründungsberater, deshalb habe ich es ausgewählt. Das Ergebnis habe ich geprüft. Entwurf und Code entstanden mit Claude.",
     details: "TypeScript, React, Excel, Canvas",
   },
   tactiq: {
@@ -74,6 +78,7 @@ const de = {
     bild: "Live-Ansicht von TactiQ mit Spielstand, Spielfeld und Empfehlungen",
     bild2: "Heatmap von TactiQ mit den gefährlichsten Zonen",
     punkte: ["Die Oberfläche läuft auch ohne Backend weiter und wechselt dann in einen Demo-Datenstrom.", "Die Empfehlungen kommen aus festen Regeln. So lässt sich jede nachprüfen."],
+    anteil: "Allein umgesetzt, der Code entstand mit Claude. Zwei Regeln galten von Anfang an: keine erfundenen Statistiken, und die Rechenlogik bleibt getrennt von der Oberfläche.",
     details: "Next.js, Python, FastAPI, WebSockets",
   },
   clubos: {
@@ -85,6 +90,7 @@ const de = {
     punkte: ["Die Datenbank prüft die Rechte bei jeder Abfrage selbst. Ein vergessener Button in der Oberfläche öffnet nichts.", "112 automatische Tests prüfen die Rechte. Viele versuchen, an fremde Teams und Vereine zu kommen, und müssen scheitern."],
     bild: "Startseite für Trainer: nächstes Spiel mit zehn Zusagen und drei Absagen",
     bild2: "Startseite für Eltern am Handy, mit Knöpfen zum Zusagen und Absagen",
+    anteil: "Idee, Fahrplan und Rollen kommen von mir. Daten zum Kinderschutz sieht zum Beispiel nur die Jugendleitung, nicht einmal der Vorstand. Der Code entstand mit Claude.",
     details: "Next.js, PostgreSQL, Supabase. Quellcode privat",
   },
   weitere: { titel: "Weitere Projekte", bild: "Screenshot von" },
@@ -108,6 +114,7 @@ const de = {
         ["05/2024 bis 08/2024", "Werkstudent Outbound-Vertrieb", "UniCredit Direct Services, München"],
         ["seit 02/2024", "Zertifikatsprogramm Full-Stack Development", "Developer Akademie, München"],
         ["09/2022 bis 01/2024", "Studium Digital Business", "Technische Hochschule Ingolstadt"],
+        ["06/2020 bis 07/2021", "Deutschkurs bis Niveau C1", "Danach Wartezeit bis zur Einschreibung"],
       ] },
       { ort: "Marokko", stationen: [
         ["09/2019 bis 06/2020", "Gründungsberater", "Fidumagec GmbH, Kénitra"],
@@ -147,6 +154,7 @@ const en: Copy = {
   },
   demo: "Open demo",
   code: "Source code",
+  anteil: "My part",
   stimmtSo: {
     titel: "Stimmt so",
     falsch: "Not correct", richtig: "All correct",
@@ -157,6 +165,7 @@ const en: Copy = {
     loesen: "Correct it", nochmal: "Put the error back",
     bild: "Stimmt so reports two errors in a sample invoice",
     punkte: ["The checks are plain TypeScript without any interface code, covered by 47 tests.", "The invoice never leaves the browser. There is no server that could store it."],
+    anteil: "I picked the topic and tested the app. That is how I noticed that ordinary PDFs did not work, and that people want to fix errors right away and pass the invoice on. Both are in now. The code was written with Claude.",
     details: "React, TypeScript, Vitest",
   },
   woHakts: {
@@ -172,6 +181,7 @@ const en: Copy = {
     anhalten: "Pause", weiter: "Play",
     bild: "Six tubes, one per step. Full tubes are a queue.",
     punkte: ["SQL analyses the table right in the browser. A Python script calculates the key figures independently, and the tests compare both.", "If the model cannot reproduce the real process, it makes no prediction and says so."],
+    anteil: "I chose the topic from several proposals and reviewed the result. Design and code were made with Claude.",
     details: "SQL, Python, TypeScript, React",
   },
   reichtDas: {
@@ -185,6 +195,7 @@ const en: Copy = {
     bild: (n: number) => `100 possible account balances over two years. ${n} of them drop below zero.`,
     legende: "Each line is a possible future. Those that run out of money fall through the floor. The shop is made up.",
     punkte: ["The plan can be saved as an Excel file with real formulas. In the tests, a second program recalculates every cell.", "Loan, input tax and VAT run along month by month. How much the numbers vary is an assumption, and the app says so."],
+    anteil: "I know the topic from my work as a start-up consultant, which is why I chose it. I reviewed the result. Design and code were made with Claude.",
     details: "TypeScript, React, Excel, Canvas",
   },
   tactiq: {
@@ -196,6 +207,7 @@ const en: Copy = {
     bild: "Live view of TactiQ with score, pitch and recommendations",
     bild2: "TactiQ heatmap with the most dangerous zones",
     punkte: ["The interface keeps running without the backend and switches to a demo data stream.", "Recommendations come from fixed rules, so each one can be checked."],
+    anteil: "A solo project, with code written with Claude. Two rules applied from the start: no invented statistics, and calculations stay separate from the interface.",
     details: "Next.js, Python, FastAPI, WebSockets",
   },
   clubos: {
@@ -207,6 +219,7 @@ const en: Copy = {
     punkte: ["The database checks permissions on every single query. A forgotten button in the interface opens nothing.", "112 automated tests check the permissions. Many try to reach other teams and clubs, and have to fail."],
     bild: "Coach’s home screen: next match with ten players in and three out",
     bild2: "Parents’ home screen on a phone, with buttons to accept or decline",
+    anteil: "The idea, the roadmap and the roles are mine. Child protection records, for example, are visible to the head of youth only, not even to the board. The code was written with Claude.",
     details: "Next.js, PostgreSQL, Supabase. Private source code",
   },
   weitere: { titel: "More projects", bild: "Screenshot of" },
@@ -230,6 +243,7 @@ const en: Copy = {
         ["05/2024 to 08/2024", "Working student, outbound sales", "UniCredit Direct Services, Munich"],
         ["since 02/2024", "Certificate programme, full-stack development", "Developer Akademie, Munich"],
         ["09/2022 to 01/2024", "Digital Business studies", "Technische Hochschule Ingolstadt"],
+        ["06/2020 to 07/2021", "German course up to level C1", "Then waited for the next enrolment period"],
       ] },
       { ort: "Morocco", stationen: [
         ["09/2019 to 06/2020", "Start-up consultant", "Fidumagec GmbH, Kénitra"],
