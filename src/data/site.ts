@@ -35,7 +35,7 @@ const de = {
     loesen: "Korrigieren", nochmal: "Fehler wieder einbauen",
     bild: "Stimmt so meldet zwei Fehler in einer Beispielrechnung",
     punkte: ["Die Prüfregeln sind reiner TypeScript-Code ohne Oberfläche und mit 47 Tests abgesichert.", "Die Rechnung verlässt den Browser nie. Es gibt keinen Server, der sie speichern könnte."],
-    details: "React, TypeScript, Vitest. Fertig, aber noch nicht online",
+    details: "React, TypeScript, Vitest",
   },
   woHakts: {
     titel: "Wo hakt’s?",
@@ -50,7 +50,7 @@ const de = {
     anhalten: "Anhalten", weiter: "Weiter",
     bild: "Sechs Röhren, eine je Arbeitsschritt. Volle Röhren sind ein Stau.",
     punkte: ["SQL wertet die Tabelle direkt im Browser aus. Ein Python-Skript rechnet die Kennzahlen unabhängig nach, die Tests vergleichen beide.", "Trifft das Modell den echten Ablauf nicht, macht es keine Vorhersage und sagt das auch."],
-    details: "SQL, Python, TypeScript, React. Fertig, aber noch nicht online",
+    details: "SQL, Python, TypeScript, React",
   },
   reichtDas: {
     titel: "Reicht das?",
@@ -63,7 +63,7 @@ const de = {
     bild: (n: number) => `100 mögliche Verläufe des Kontos über zwei Jahre. ${n} davon fallen unter null.`,
     legende: "Jede Linie ist eine mögliche Zukunft. Wem das Geld ausgeht, der fällt durch den Boden. Der Laden ist erfunden.",
     punkte: ["Der Plan lässt sich als Excel-Datei mit echten Formeln speichern. In den Tests rechnet ein zweites Programm jede Zelle nach.", "Kredit, Vorsteuer und Umsatzsteuer laufen Monat für Monat mit. Wie stark die Zahlen schwanken, ist eine Annahme, und das steht auch dort."],
-    details: "TypeScript, React, Excel, Canvas. Fertig, aber noch nicht online",
+    details: "TypeScript, React, Excel, Canvas",
   },
   tactiq: {
     titel: "TactiQ",
@@ -155,7 +155,7 @@ const en: Copy = {
     loesen: "Correct it", nochmal: "Put the error back",
     bild: "Stimmt so reports two errors in a sample invoice",
     punkte: ["The checks are plain TypeScript without any interface code, covered by 47 tests.", "The invoice never leaves the browser. There is no server that could store it."],
-    details: "React, TypeScript, Vitest. Finished, but not online yet",
+    details: "React, TypeScript, Vitest",
   },
   woHakts: {
     titel: "Wo hakt’s?",
@@ -170,7 +170,7 @@ const en: Copy = {
     anhalten: "Pause", weiter: "Play",
     bild: "Six tubes, one per step. Full tubes are a queue.",
     punkte: ["SQL analyses the table right in the browser. A Python script calculates the key figures independently, and the tests compare both.", "If the model cannot reproduce the real process, it makes no prediction and says so."],
-    details: "SQL, Python, TypeScript, React. Finished, but not online yet",
+    details: "SQL, Python, TypeScript, React",
   },
   reichtDas: {
     titel: "Reicht das?",
@@ -183,7 +183,7 @@ const en: Copy = {
     bild: (n: number) => `100 possible account balances over two years. ${n} of them drop below zero.`,
     legende: "Each line is a possible future. Those that run out of money fall through the floor. The shop is made up.",
     punkte: ["The plan can be saved as an Excel file with real formulas. In the tests, a second program recalculates every cell.", "Loan, input tax and VAT run along month by month. How much the numbers vary is an assumption, and the app says so."],
-    details: "TypeScript, React, Excel, Canvas. Finished, but not online yet",
+    details: "TypeScript, React, Excel, Canvas",
   },
   tactiq: {
     titel: "TactiQ",
