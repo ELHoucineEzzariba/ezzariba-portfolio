@@ -1,13 +1,10 @@
-# Ezzariba Portfolio
+# Portfolio von El Houcine Ezzariba
 
-Recruiter-fokussiertes Frontend-Portfolio für **Elhoucine Ezzariba** — Wirtschaftsinformatik-Student · Software & AI.
+Persönliche Website, online unter [ezzariba.com](https://ezzariba.com). Das blaue Karo stammt vom Hemd auf dem Foto und zieht sich als Stoff, Tabelle und Etikett durch die Seite.
 
-## Tech Stack
+## Technik
 
-- Next.js 16 · React · TypeScript
-- Tailwind CSS v4
-- Framer Motion
-- Lucide Icons
+Next.js 16 als statischer Export, React, TypeScript, eigenes CSS und Motion für die Formationen auf dem Spielfeld.
 
 ## Starten
 
@@ -16,18 +13,14 @@ npm install
 npm run dev
 ```
 
-Öffne [http://localhost:3000](http://localhost:3000).
-
-## Anpassen
+## Wo steht was
 
 | Datei | Inhalt |
 |-------|--------|
-| `src/data/site.ts` | Name, E-Mail, LinkedIn, GitHub, CV-Link, Übersetzungen |
-| `src/data/projects.ts` | Alle Projekte mit Beschreibungen, Stack & Live-URLs |
+| `src/data/site.ts` | Alle Texte auf Deutsch und Englisch, Kontaktdaten, Lebenslauf-Link |
+| `src/data/projects.ts` | Die vier kleineren Projekte |
+| `src/data/access.ts` | Leserechte aus ClubOS |
+| `src/components/Karo.tsx` | Der gewebte Stoff |
+| `src/app/globals.css` | Farben, Schrift und Layout |
 
-## Deploy
-
-```bash
-npm run build
-# Vercel: vercel deploy
-```
+`npm run build` schreibt die fertige Seite nach `out/`. Mehr dazu in [DEPLOYMENT.md](DEPLOYMENT.md).

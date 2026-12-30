@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Archivo, Space_Grotesk } from "next/font/google";
+import { Special_Gothic } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
-const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
+const gothic = Special_Gothic({ variable: "--font-gothic", subsets: ["latin"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ezzariba.com"),
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "El Houcine Ezzariba, Wirtschaftsinformatik und Softwareentwicklung",
     description:
-      "Erst Buchhaltung und Vertrieb, jetzt Software. Projekte, Lebenslauf und Kontakt.",
+      "Buchführung gelernt, Software gebaut. Projekte zum Ausprobieren, Werdegang und Kontakt.",
     type: "website",
     locale: "de_DE",
     url: "https://ezzariba.com",
@@ -40,11 +39,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={`${archivo.variable} ${grotesk.variable}`}>
-      <body className="min-h-screen antialiased">
-        <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;filter:none!important;transform:none!important}`}</style>
-        </noscript>
+    <html lang="de" className={gothic.variable}>
+      <body>
         <a href="#main-content" className="skip-link">Zum Hauptinhalt</a>
         {children}
       </body>
