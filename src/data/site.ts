@@ -34,7 +34,7 @@ const de = {
     hinweis: "49,30 statt 49,03", andere: "19 % von 258,05 ergeben einen anderen Betrag", gut: "258,05 × 19 % = 49,03",
     loesen: "Korrigieren", nochmal: "Fehler wieder einbauen",
     bild: "Stimmt so meldet zwei Fehler in einer Beispielrechnung",
-    punkte: ["Die Prüfregeln sind reiner TypeScript-Code ohne Oberfläche und mit 25 Tests abgesichert.", "Die Rechnung verlässt den Browser nie. Es gibt keinen Server, der sie speichern könnte."],
+    punkte: ["Die Prüfregeln sind reiner TypeScript-Code ohne Oberfläche und mit 43 Tests abgesichert.", "Die Rechnung verlässt den Browser nie. Es gibt keinen Server, der sie speichern könnte."],
     details: "React, TypeScript, Vitest. Fertig, aber noch nicht online",
   },
   tactiq: {
@@ -126,7 +126,7 @@ const en: Copy = {
     hinweis: "49,30 instead of 49,03", andere: "19 % of 258,05 is a different amount", gut: "258,05 × 19 % = 49,03",
     loesen: "Correct it", nochmal: "Put the error back",
     bild: "Stimmt so reports two errors in a sample invoice",
-    punkte: ["The checks are plain TypeScript without any interface code, covered by 25 tests.", "The invoice never leaves the browser. There is no server that could store it."],
+    punkte: ["The checks are plain TypeScript without any interface code, covered by 43 tests.", "The invoice never leaves the browser. There is no server that could store it."],
     details: "React, TypeScript, Vitest. Finished, but not online yet",
   },
   tactiq: {
