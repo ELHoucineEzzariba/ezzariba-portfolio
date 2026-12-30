@@ -48,6 +48,7 @@ export const moreProjects: Project[] = [
     width: 1600,
     height: 900,
     liveUrl: "https://dexscope.pages.dev",
+    githubUrl: "https://github.com/ELHoucineEzzariba/dexscope",
   },
   {
     id: "novalearn",
