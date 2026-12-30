@@ -8,8 +8,14 @@ import type { Copy, Language } from "@/data/site";
 import { Murmeln } from "./Murmeln";
 import { Verlaeufe } from "./Verlaeufe";
 
-function Demo({ href, text, name }: { href: string; text: string; name: string }) {
-  return <p className="knoepfe"><a className="knopf" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${text}: ${name}`}>{text}</a></p>;
+/** Demo und Quellcode heißen bei allen drei Projekten gleich. */
+function Knoepfe({ projekt, name, demo, code }: { projekt: string; name: string; demo: string; code: string }) {
+  return (
+    <p className="knoepfe">
+      <a className="knopf" href={`https://${projekt}.pages.dev`} target="_blank" rel="noopener noreferrer" aria-label={`${demo}: ${name}`}>{demo}</a>
+      <a className="knopf leise" href={`https://github.com/ELHoucineEzzariba/${projekt}`} target="_blank" rel="noopener noreferrer" aria-label={`${code}: ${name}`}>{code}</a>
+    </p>
+  );
 }
 
 function Fakten({ punkte, details, children }: { punkte: string[]; details: string; children?: ReactNode }) {
@@ -32,7 +38,7 @@ const FALSCH = "49,30";
 const alsCent = (text: string) => (/^\d{1,7}(,\d{1,2})?$/.test(text.trim()) ? Math.round(parseFloat(text.replace(",", ".")) * 100) : null);
 const alsText = (cent: number) => (cent / 100).toFixed(2).replace(".", ",");
 
-export function StimmtSo({ t, demo }: { t: Copy["stimmtSo"]; demo: string }) {
+export function StimmtSo({ t, demo, code }: { t: Copy["stimmtSo"]; demo: string; code: string }) {
   const [eingabe, setEingabe] = useState(FALSCH);
   const cent = alsCent(eingabe);
   const richtig = cent === STEUER;
@@ -65,7 +71,7 @@ export function StimmtSo({ t, demo }: { t: Copy["stimmtSo"]; demo: string }) {
         </div>
         <p className="probier">{t.probier}</p>
       </div>
-      <Fakten punkte={t.punkte} details={t.details}><Demo href="https://stimmt-so.pages.dev" text={demo} name={t.titel} /></Fakten>
+      <Fakten punkte={t.punkte} details={t.details}><Knoepfe projekt="stimmt-so" name={t.titel} demo={demo} code={code} /></Fakten>
     </article>
   );
 }
@@ -74,7 +80,7 @@ export function StimmtSo({ t, demo }: { t: Copy["stimmtSo"]; demo: string }) {
 
 const ENGPASS = [2, 4, -1];
 
-export function WoHakts({ t, demo }: { t: Copy["woHakts"]; demo: string }) {
+export function WoHakts({ t, demo, code }: { t: Copy["woHakts"]; demo: string; code: string }) {
   const [stufe, setStufe] = useState(0);
   const [laeuft, setLaeuft] = useState(true);
   const ruhig = useReducedMotion();
@@ -104,7 +110,7 @@ export function WoHakts({ t, demo }: { t: Copy["woHakts"]; demo: string }) {
           <button type="button" onClick={() => setLaeuft(!laeuft)}>{laeuft ? t.anhalten : t.weiter}</button>
         </div>
       </div>
-      <Fakten punkte={t.punkte} details={t.details}><Demo href="https://wo-hakts.pages.dev" text={demo} name={t.titel} /></Fakten>
+      <Fakten punkte={t.punkte} details={t.details}><Knoepfe projekt="wo-hakts" name={t.titel} demo={demo} code={code} /></Fakten>
     </article>
   );
 }
@@ -114,7 +120,7 @@ export function WoHakts({ t, demo }: { t: Copy["woHakts"]; demo: string }) {
 /** So oft von 100 Mal reicht das Geld, je nach Eröffnung von April bis Oktober. Ergebnisse aus dem Projekt. */
 const REICHT = [88, 82, 72, 56, 32, 11, 2];
 
-export function ReichtDas({ t, demo }: { t: Copy["reichtDas"]; demo: string }) {
+export function ReichtDas({ t, demo, code }: { t: Copy["reichtDas"]; demo: string; code: string }) {
   const [fall, setFall] = useState(2);
   const ruhig = useReducedMotion();
   const gut = REICHT[fall]!;
@@ -144,7 +150,7 @@ export function ReichtDas({ t, demo }: { t: Copy["reichtDas"]; demo: string }) {
           <p>{t.legende}</p>
         </div>
       </div>
-      <Fakten punkte={t.punkte} details={t.details}><Demo href="https://reicht-das.pages.dev" text={demo} name={t.titel} /></Fakten>
+      <Fakten punkte={t.punkte} details={t.details}><Knoepfe projekt="reicht-das" name={t.titel} demo={demo} code={code} /></Fakten>
     </article>
   );
 }

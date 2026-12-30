@@ -25,9 +25,9 @@ export default function Home() {
         <Hero t={t} />
 
         <section id="projekte" aria-label={t.nav.projekte}>
-          <StimmtSo t={t.stimmtSo} demo={t.demo} />
-          <WoHakts t={t.woHakts} demo={t.demo} />
-          <ReichtDas t={t.reichtDas} demo={t.demo} />
+          <StimmtSo t={t.stimmtSo} demo={t.demo} code={t.code} />
+          <WoHakts t={t.woHakts} demo={t.demo} code={t.code} />
+          <ReichtDas t={t.reichtDas} demo={t.demo} code={t.code} />
           <Tactiq t={t.tactiq} demo={t.demo} code={t.code} />
           <Clubos t={t.clubos} lang={lang} />
         </section>
