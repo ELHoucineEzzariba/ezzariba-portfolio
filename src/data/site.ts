@@ -21,11 +21,11 @@ type Pair = { label: string; value: string };
 
 type Copy = {
   nav: { about: string; work: string; skills: string; resume: string; contact: string; open: string; close: string; language: string };
-  hero: { title: string; subtitle: string; ctaPrimary: string; ctaSecondary: string; portraitAlt: string };
-  diagram: { title: string; caption: string; replay: string; start: string; end: string; lanes: Record<Lane, string>; steps: ProcessStep[] };
-  about: { title: string; text: string; facts: Pair[] };
+  hero: { title: string; titleLead: string; rotating: string[]; subtitle: string; ctaPrimary: string; ctaSecondary: string; portraitAlt: string };
+  diagram: { title: string; caption: string; play: string; pause: string; start: string; end: string; lanes: Record<Lane, string>; steps: ProcessStep[] };
+  about: { title: string; text: string; facts: Pair[]; stats: { value: number; label: string }[]; journey: string; stops: { place: string; year: string; what: string }[] };
   work: {
-    title: string; subtitle: string; choose: string;
+    title: string; subtitle: string;
     challenge: string; solution: string; contribution: string; evidence: string; stack: string;
     liveDemo: string; sourceCode: string; screenshotOf: string;
     more: string; filterLabel: string; allRepos: string;
@@ -44,6 +44,8 @@ export const translations: Record<Language, Copy> = {
     nav: { about: "Profil", work: "Projekte", skills: "Kenntnisse", resume: "Lebenslauf", contact: "Kontakt", open: "Menü öffnen", close: "Menü schließen", language: "Sprache" },
     hero: {
       title: "Erst Buchhaltung und Vertrieb, jetzt Software",
+      titleLead: "Erst Buchhaltung und Vertrieb, jetzt",
+      rotating: ["Software", "Datenbanken", "Prozesse", "KI-Tools"],
       subtitle:
         "Ich bin El Houcine Ezzariba, studiere Wirtschaftsinformatik an der TH Köln und entwickle Web-Anwendungen mit TypeScript und Python. Ich suche eine Werkstudentenstelle im Raum Köln/Bonn.",
       ctaPrimary: "Projekte ansehen",
@@ -53,7 +55,8 @@ export const translations: Record<Language, Copy> = {
     diagram: {
       title: "So beantwortet mein Projekt NovaLearn eine Frage zum Skript",
       caption: "Vereinfachtes Prozessdiagramm nach BPMN",
-      replay: "Ablauf abspielen",
+      play: "Abspielen",
+      pause: "Anhalten",
       start: "Start",
       end: "Ende",
       lanes: { user: "Nutzer", app: "Anwendung", model: "Gemini" },
@@ -75,11 +78,23 @@ export const translations: Record<Language, Copy> = {
         { label: "Sprachen", value: "Deutsch C1, Arabisch Muttersprache, Französisch B1, Englisch A2" },
         { label: "Verfügbar", value: "Bis zu 20 Stunden pro Woche, Homeoffice möglich" },
       ],
+      stats: [
+        { value: 13, label: "eigene Projekte" },
+        { value: 5, label: "Städte in zwei Ländern" },
+        { value: 4, label: "Sprachen" },
+      ],
+      journey: "Mein Weg nach Köln",
+      stops: [
+        { place: "Meknès", year: "2017", what: "Diplom in Managementtechniken" },
+        { place: "Kénitra", year: "2018", what: "Accounting und Gründungsberatung" },
+        { place: "Ingolstadt", year: "2022", what: "Studium Digital Business" },
+        { place: "München", year: "2024", what: "Vertrieb bei UniCredit" },
+        { place: "Köln", year: "2024", what: "Wirtschaftsinformatik an der TH" },
+      ],
     },
     work: {
       title: "Vier Projekte im Detail",
       subtitle: "Eigene Projekte neben dem Studium. Bei jedem steht dabei, womit es gebaut ist und wie weit es ist.",
-      choose: "Projekt auswählen",
       challenge: "Ausgangslage",
       solution: "Lösung",
       contribution: "Mein Beitrag",
@@ -149,6 +164,8 @@ export const translations: Record<Language, Copy> = {
     nav: { about: "Profile", work: "Projects", skills: "Skills", resume: "Resume", contact: "Contact", open: "Open menu", close: "Close menu", language: "Language" },
     hero: {
       title: "Accounting and sales first, now software",
+      titleLead: "Accounting and sales first, now",
+      rotating: ["software", "databases", "processes", "AI tools"],
       subtitle:
         "I am El Houcine Ezzariba. I study Business Informatics at TH Köln and build web applications with TypeScript and Python. I am looking for a working student position in the Cologne/Bonn area.",
       ctaPrimary: "View projects",
@@ -158,7 +175,8 @@ export const translations: Record<Language, Copy> = {
     diagram: {
       title: "How my project NovaLearn answers a question about lecture notes",
       caption: "Simplified process diagram based on BPMN",
-      replay: "Play process",
+      play: "Play",
+      pause: "Pause",
       start: "Start",
       end: "End",
       lanes: { user: "User", app: "Application", model: "Gemini" },
@@ -180,11 +198,23 @@ export const translations: Record<Language, Copy> = {
         { label: "Languages", value: "German C1, Arabic native, French B1, English A2" },
         { label: "Available", value: "Up to 20 hours per week, remote work possible" },
       ],
+      stats: [
+        { value: 13, label: "projects of my own" },
+        { value: 5, label: "cities in two countries" },
+        { value: 4, label: "languages" },
+      ],
+      journey: "My way to Cologne",
+      stops: [
+        { place: "Meknès", year: "2017", what: "Diploma in management techniques" },
+        { place: "Kénitra", year: "2018", what: "Accounting and start-up consulting" },
+        { place: "Ingolstadt", year: "2022", what: "Digital Business studies" },
+        { place: "Munich", year: "2024", what: "Sales at UniCredit" },
+        { place: "Cologne", year: "2024", what: "Business Informatics at TH Köln" },
+      ],
     },
     work: {
       title: "Four projects in detail",
       subtitle: "My own projects alongside my studies. Each one states what it is built with and how far along it is.",
-      choose: "Choose a project",
       challenge: "Starting point",
       solution: "Solution",
       contribution: "My contribution",

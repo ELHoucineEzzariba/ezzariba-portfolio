@@ -7,7 +7,7 @@ export function Footer({ lang }: { lang: Language }) {
   const t = translations[lang].footer;
 
   return (
-    <footer className="border-t border-line">
+    <footer className="on-dark border-t border-line bg-background">
       <div className="page flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between">
         <div className="text-sm leading-6 text-muted">
           <p>{SITE.name}, {SITE.location}</p>

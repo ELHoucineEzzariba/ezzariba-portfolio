@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
+const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ezzariba.com"),
@@ -39,8 +40,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={archivo.variable}>
+    <html lang="de" className={`${archivo.variable} ${grotesk.variable}`}>
       <body className="min-h-screen antialiased">
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;filter:none!important;transform:none!important}`}</style>
+        </noscript>
         <a href="#main-content" className="skip-link">Zum Hauptinhalt</a>
         {children}
       </body>

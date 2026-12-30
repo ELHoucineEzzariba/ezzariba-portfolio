@@ -2,7 +2,7 @@
 
 import { Fragment, useRef, useState } from "react";
 import { useInView } from "motion/react";
-import { Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 import { translations, type Lane, type Language } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -22,34 +22,36 @@ export function ProcessDiagram({ lang }: { lang: Language }) {
   const step5 = useRef<HTMLDivElement>(null);
   const stepRefs = [step0, step1, step2, step3, step4, step5];
 
-  const inView = useInView(containerRef, { once: true, amount: 0.4 });
-  const [run, setRun] = useState(0);
+  const inView = useInView(containerRef, { amount: 0.2 });
+  const [playing, setPlaying] = useState(true);
+  const active = inView && playing;
 
-  // Alle Strecken teilen sich Dauer und Start, dadurch wandert ein einziger Lichtpunkt durch den Ablauf.
+  // Alle Strecken teilen sich Dauer und Start, dadurch wandert fortlaufend ein einziger Lichtpunkt durch den Ablauf.
   const beam = {
     elbow: true,
-    pathColor: "#171b22",
+    pathColor: "#f4f6ff",
     pathOpacity: 0.35,
-    pathWidth: 1.5,
-    gradientStartColor: inView ? "#1d4ed8" : "transparent",
-    gradientStopColor: inView ? "#1d4ed8" : "transparent",
+    pathWidth: 3,
+    gradientStartColor: active ? "#ff6b35" : "transparent",
+    gradientStopColor: active ? "#ff6b35" : "transparent",
     duration: 3.6,
     delay: 0.3,
-    repeat: 0,
+    repeat: active ? Infinity : 0,
+    repeatDelay: 1.2,
     ease: "linear",
     className: "z-0",
   } as const;
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-line bg-surface">
+    <figure className="overflow-hidden rounded-[28px] border border-line bg-background">
       <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line px-5 py-4">
         <div>
-          <p className="text-[15px] font-medium leading-5">{t.title}</p>
+          <p className="font-display text-lg font-semibold leading-6">{t.title}</p>
           <p className="mt-1 text-[13px] leading-5 text-muted">{t.caption}</p>
         </div>
-        <button type="button" onClick={() => setRun((value) => value + 1)} className="choice hidden items-center gap-2 lg:inline-flex">
-          <Play size={16} strokeWidth={1.5} aria-hidden="true" />
-          {t.replay}
+        <button type="button" onClick={() => setPlaying(!playing)} className="choice hidden items-center gap-2 lg:inline-flex">
+          {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+          {playing ? t.pause : t.play}
         </button>
       </figcaption>
 
@@ -59,7 +61,7 @@ export function ProcessDiagram({ lang }: { lang: Language }) {
           {lanes.map((lane, row) => (
             <Fragment key={lane}>
               <div
-                className={cn("flex items-center justify-center border-r border-line bg-background", row > 0 && "border-t")}
+                className={cn("flex items-center justify-center border-r border-line bg-surface", row > 0 && "border-t")}
                 style={{ gridColumn: 1, gridRow: row + 1 }}
               >
                 <span className="rotate-180 text-[13px] text-secondary [writing-mode:vertical-rl]">{t.lanes[lane]}</span>
@@ -68,7 +70,7 @@ export function ProcessDiagram({ lang }: { lang: Language }) {
             </Fragment>
           ))}
 
-          <Fragment key={`${run}-${inView}`}>
+          <Fragment key={String(active)}>
             <AnimatedBeam {...beam} containerRef={containerRef} fromRef={startRef} toRef={step0} />
             <AnimatedBeam {...beam} containerRef={containerRef} fromRef={step0} toRef={step1} />
             <AnimatedBeam {...beam} containerRef={containerRef} fromRef={step1} toRef={step2} />
@@ -83,7 +85,7 @@ export function ProcessDiagram({ lang }: { lang: Language }) {
           </div>
           {t.steps.map((step, index) => (
             <div key={step.label} className="z-10 flex items-center px-2" style={{ gridColumn: index + 3, gridRow: lanes.indexOf(step.lane) + 1 }}>
-              <div ref={stepRefs[index]} className="bpmn-task h-16 w-full">{step.label}</div>
+              <div ref={stepRefs[index]} className={cn("bpmn-task h-[68px] w-full font-medium", active && "animate-node")} style={{ animationDelay: `${0.4 + index * 0.51}s` }}>{step.label}</div>
             </div>
           ))}
           <div className="z-10 flex items-center justify-center" style={{ gridColumn: 9, gridRow: 1 }}>

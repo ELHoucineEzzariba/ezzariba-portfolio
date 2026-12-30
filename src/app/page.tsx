@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { TechStrip } from "@/components/TechStrip";
 import { About } from "@/components/About";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
 import { Skills } from "@/components/Skills";
@@ -22,9 +24,11 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <ScrollProgress className="h-1 from-[#ff6b35] via-[#ff6b35] to-[#ffb499]" />
       <Navbar lang={lang} onLangChange={setLang} />
       <main id="main-content">
         <Hero lang={lang} />
+        <TechStrip />
         <About lang={lang} />
         <FeaturedProjects lang={lang} />
         <Skills lang={lang} />

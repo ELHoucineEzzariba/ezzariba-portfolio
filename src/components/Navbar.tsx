@@ -15,11 +15,11 @@ export function Navbar({ lang, onLangChange }: NavbarProps) {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-40 border-b border-line bg-background"
+      className="on-dark fixed inset-x-0 top-0 z-40 border-b border-line bg-background"
       onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
     >
       <div className="page flex h-16 items-center justify-between gap-4">
-        <a href="#main-content" className="inline-flex min-h-11 items-center text-base font-semibold">{SITE.name}</a>
+        <a href="#main-content" className="inline-flex min-h-11 items-center font-display text-lg font-bold tracking-[-0.02em]">{SITE.name}</a>
 
         <nav className="hidden items-center gap-8 lg:flex">
           {links.map((key) => (
