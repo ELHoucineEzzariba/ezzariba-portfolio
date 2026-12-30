@@ -1,72 +1,23 @@
-"use client";
+import { translations, type Language } from "@/data/site";
 
-import { motion } from "framer-motion";
-import { MapPin, GraduationCap, Code2, Briefcase } from "lucide-react";
-import { translations, SITE, type Language } from "@/data/site";
-
-type AboutProps = {
-  lang: Language;
-};
-
-const icons = [GraduationCap, Code2, Briefcase, MapPin];
-
-export function About({ lang }: AboutProps) {
+export function About({ lang }: { lang: Language }) {
   const t = translations[lang].about;
 
   return (
-    <section id="about" className="relative py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="section-tag">{t.tag}</span>
-          <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight sm:text-4xl">
-            {t.title}
-          </h2>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-400">
-            {t.text}
-          </p>
-        </motion.div>
-
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {t.highlights.map((item, i) => {
-            const Icon = icons[i];
-            return (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="profile-fact group p-6"
-              >
-                <div className="profile-fact-icon">
-                  <Icon size={20} />
-                </div>
-                <div className="text-xs font-medium uppercase tracking-wider text-zinc-500">
-                  {item.label}
-                </div>
-                <div className="mt-1.5 text-sm font-medium text-zinc-200">
-                  {item.value}
-                </div>
-              </motion.div>
-            );
-          })}
+    <section id="about" className="border-t border-line">
+      <div className="page section grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 className="section-title">{t.title}</h2>
+          <p className="section-text">{t.text}</p>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-10 flex items-center gap-2 text-sm text-zinc-500"
-        >
-          <MapPin size={16} className="text-zinc-600" />
-          {SITE.location}
-        </motion.div>
+        <dl className="self-end">
+          {t.facts.map((fact) => (
+            <div key={fact.label} className="grid gap-x-6 border-t border-line py-4 last:border-b sm:grid-cols-[128px_1fr]">
+              <dt className="text-sm leading-6 text-muted">{fact.label}</dt>
+              <dd className="text-[15px] leading-6">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

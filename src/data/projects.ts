@@ -3,14 +3,16 @@ export type LocalizedText = { de: string; en: string };
 export type Project = {
   id: string;
   title: string;
+  /** Kurze Einordnung für die Projektauswahl. */
+  kind?: LocalizedText;
   description: LocalizedText;
   stack: string[];
   liveUrl?: string;
-  githubUrl: string;
+  /** Fehlt, wenn das Repository nicht öffentlich ist. */
+  githubUrl?: string;
   featured: boolean;
-  accent: string;
-  icon: string;
-  image: string;
+  /** Fehlt bei ClubOS: dort zeigt AccessView die echten Zugriffsregeln. */
+  image?: string;
   status: LocalizedText;
   role?: LocalizedText;
   challenge?: LocalizedText;
@@ -20,20 +22,38 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "clubos",
+    title: "ClubOS",
+    kind: { de: "Vereinsverwaltung", en: "Club management" },
+    description: {
+      de: "Verwaltungssoftware für Sportvereine mit Kalender, Aufstellung, Chat, Mitgliederverwaltung und Beitragskasse.",
+      en: "Management software for sports clubs with calendar, line-ups, chat, member administration and membership dues.",
+    },
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase"],
+    featured: true,
+    status: { de: "In Entwicklung, Quellcode privat", en: "In development, private source code" },
+    role: { de: "Anforderungen, Datenmodell, Zugriffsrechte und Oberfläche", en: "Requirements, data model, access rights and interface" },
+    challenge: { de: "Vorstand, Jugendleitung, Trainer und Eltern arbeiten mit denselben Daten, dürfen aber nicht dasselbe sehen.", en: "The board, youth management, coaches and parents share the same data but must not see the same things." },
+    solution: { de: "Die Datenbank prüft bei jeder Abfrage selbst, wer fragt. Ein ausgeblendeter Knopf in der Oberfläche ist nie der einzige Schutz.", en: "The database itself checks who is asking on every query. A hidden button in the interface is never the only protection." },
+    evidence: [
+      { de: "Row-Level Security in PostgreSQL", en: "Row-level security in PostgreSQL" },
+      { de: "Zugriffsregeln automatisiert getestet", en: "Access rules covered by automated tests" },
+      { de: "Mehrere Vereine sauber getrennt", en: "Multiple clubs kept separate" },
+    ],
+  },
+  {
     id: "novachat",
     title: "NovaChat",
     description: {
-      de: "Echtzeit-Kollaborationsplattform mit Channels, Direktnachrichten, Mentions und Threads.",
-      en: "Real-time collaboration platform with channels, direct messages, mentions and threads.",
+      de: "Team-Chat mit Kanälen, Direktnachrichten, Erwähnungen und Threads.",
+      en: "Team chat with channels, direct messages, mentions and threads.",
     },
     stack: ["Next.js", "TypeScript", "Firebase", "Zustand"],
     liveUrl: "https://novachat-1er.pages.dev",
     githubUrl: "https://github.com/ELHoucineEzzariba/NovaChat",
     featured: false,
-    accent: "#8b5cf6",
-    icon: "chat",
     image: "/projects/novachat.png",
-    status: { de: "Live · Full-Stack-Demo", en: "Live · Full-stack demo" },
+    status: { de: "Online-Demo", en: "Online demo" },
     role: { de: "Konzept, UI/UX, Frontend und Firebase-Integration", en: "Concept, UI/UX, frontend and Firebase integration" },
     challenge: { de: "Viele Kommunikationswege mussten in einer Oberfläche verständlich und schnell erreichbar bleiben.", en: "Multiple communication paths had to remain clear and quickly accessible in one interface." },
     solution: { de: "Eine modulare Workspace-Struktur mit konsistenter Navigation, Echtzeitdaten und responsiven Interaktionen.", en: "A modular workspace structure with consistent navigation, real-time data and responsive interactions." },
@@ -46,45 +66,43 @@ export const projects: Project[] = [
   {
     id: "novaflow",
     title: "NovaFlow",
+    kind: { de: "Automatisierung", en: "Automation" },
     description: {
-      de: "Visueller Workflow-Builder mit Drag-and-drop-Nodes und animierten Ausführungen.",
-      en: "Visual workflow builder with drag-and-drop nodes and animated executions.",
+      de: "Abläufe aus Bausteinen zusammenstecken oder in Alltagssprache beschreiben und von der KI entwerfen lassen.",
+      en: "Build workflows from blocks, or describe them in plain language and let the AI draft them.",
     },
     stack: ["Next.js", "React Flow", "TypeScript", "Gemini API"],
     liveUrl: "https://novaflow.ezzariba.com/flows/new",
     githubUrl: "https://github.com/ELHoucineEzzariba/NovaFlow",
     featured: true,
-    accent: "#06b6d4",
-    icon: "flow",
     image: "/projects/novaflow.png",
-    status: { de: "Live · Interaktive Web-App", en: "Live · Interactive web app" },
-    role: { de: "Produktkonzept, Designsystem und Frontend-Architektur", en: "Product concept, design system and frontend architecture" },
-    challenge: { de: "Komplexe Automationslogik sollte ohne technische Einstiegshürde visuell bedienbar werden.", en: "Complex automation logic needed to be visually usable without a technical barrier." },
-    solution: { de: "Ein Node-basiertes Interface mit klaren Zuständen, direktem Feedback und fokussierter Informationshierarchie.", en: "A node-based interface with clear states, direct feedback and focused information hierarchy." },
+    status: { de: "Prototyp mit Online-Demo", en: "Prototype with online demo" },
+    role: { de: "Konzept, Oberfläche und Frontend-Architektur", en: "Concept, interface and frontend architecture" },
+    challenge: { de: "Wer einen Ablauf automatisieren will, soll dafür nicht programmieren müssen.", en: "Automating a workflow should not require programming." },
+    solution: { de: "Auslöser, Bedingungen und Aktionen liegen als Bausteine auf einer Fläche. KI-Entwürfe werden vor der Übernahme geprüft. E-Mail und Chat sind simuliert.", en: "Triggers, conditions and actions sit on one canvas as blocks. AI drafts are validated before use. Email and chat are simulated." },
     evidence: [
       { de: "Node-Editor mit React Flow", en: "Node editor with React Flow" },
-      { de: "Typisierte Komponenten", en: "Typed components" },
-      { de: "Eigene Subdomain", en: "Custom subdomain" },
+      { de: "CSV, PDF und HTTP als Bausteine", en: "CSV, PDF and HTTP blocks" },
+      { de: "KI-Antworten gegen Schema geprüft", en: "AI output validated against a schema" },
     ],
   },
   {
     id: "novalearn",
     title: "NovaLearn",
+    kind: { de: "Lernplattform", en: "Learning platform" },
     description: {
-      de: "KI-Lernplattform: PDF-Upload, automatische Themenextraktion, quellenbasierter Chat mit Zitaten und generierte Übungsfragen.",
-      en: "AI learning platform: PDF upload, automatic topic extraction, source-grounded chat with citations and generated practice questions.",
+      de: "Lernplattform, die Fragen zu den eigenen Skripten beantwortet, die Seite dazu nennt und Übungsfragen stellt.",
+      en: "Learning platform that answers questions about your own lecture notes, names the page and sets practice questions.",
     },
     stack: ["Next.js", "TypeScript", "Firebase", "Gemini API"],
     liveUrl: "https://novalearn-app.pages.dev",
     githubUrl: "https://github.com/ELHoucineEzzariba/NovaLearn",
     featured: true,
-    accent: "#10b981",
-    icon: "learn",
     image: "/projects/novalearn.png",
-    status: { de: "Live · KI-gestützte Demo", en: "Live · AI-assisted demo" },
+    status: { de: "Online-Demo", en: "Online demo" },
     role: { de: "User Flow, Dashboard-UI und Service-Integration", en: "User flow, dashboard UI and service integration" },
-    challenge: { de: "Aus eigenen Skripten sollten verlässliche Lerninhalte entstehen – ohne dass die KI Antworten erfindet.", en: "Students' own lecture notes had to become reliable study material — without the AI inventing answers." },
-    solution: { de: "Dokumente werden in Abschnitte zerlegt; der Chat beantwortet Fragen nur aus den relevantesten Quellen und zeigt die Fundstellen an.", en: "Documents are split into chunks; the chat answers only from the most relevant sources and shows where each answer comes from." },
+    challenge: { de: "Beim Lernen hilft eine KI nur, wenn man ihre Antworten im Skript nachprüfen kann.", en: "AI only helps with studying if its answers can be checked in the lecture notes." },
+    solution: { de: "PDFs werden in Abschnitte geteilt. Der Chat bekommt nur die passendsten davon, und die Seitenangabe kommt aus dem Code statt aus dem Sprachmodell.", en: "PDFs are split into sections. The chat only receives the best matches, and the page reference comes from code, not from the language model." },
     evidence: [
       { de: "Retrieval mit Quellenangaben", en: "Retrieval with source citations" },
       { de: "Gemini-API-Integration", en: "Gemini API integration" },
@@ -95,49 +113,47 @@ export const projects: Project[] = [
     id: "dexscope",
     title: "DexScope",
     description: {
-      de: "Responsiver Pokédex als Field-Research-Terminal mit Suche, Typfiltern, Detailanalysen und lokalen Favoriten.",
-      en: "Responsive Pokédex field-research terminal with search, type filters, detailed analysis and local favorites.",
+      de: "Pokédex mit Suche, Typfiltern, Detailseiten und gespeicherten Favoriten.",
+      en: "Pokédex with search, type filters, detail pages and saved favourites.",
     },
     stack: ["React", "TypeScript", "TanStack Query", "Vite"],
-    githubUrl: "https://github.com/ELHoucineEzzariba/DexScope",
     featured: false,
-    accent: "#39d9e6",
-    icon: "radar",
     image: "/projects/dexscope.png",
-    status: { de: "React-App · API-Projekt · getestet", en: "React app · API project · tested" },
+    status: { de: "Getestet, Quellcode noch nicht öffentlich", en: "Tested, source code not public yet" },
   },
   {
     id: "tactiq",
     title: "TactiQ",
+    kind: { de: "Fußballanalyse", en: "Football analysis" },
     description: {
-      de: "Echtzeit-Fußballanalyse mit animiertem Match-Replay, erklärbaren Coach-Insights, Passing Network und interaktivem Taktik-Board.",
-      en: "Real-time football intelligence with animated match replay, explainable coach insights, passing networks and an interactive tactics board.",
+      de: "Fußballanalyse mit Spielwiederholung, Passnetzwerk, Taktikbrett und Hinweisen für das Trainerteam.",
+      en: "Football analysis with match replay, passing network, tactics board and advice for the coaching staff.",
     },
-    stack: ["Next.js", "TypeScript", "Python · FastAPI", "WebSockets"],
+    stack: ["Next.js", "TypeScript", "Python", "FastAPI", "WebSockets"],
     liveUrl: "https://tactiq-2y6.pages.dev",
     githubUrl: "https://github.com/ELHoucineEzzariba/TactiQ",
     featured: true,
-    accent: "#31e981",
-    icon: "activity",
     image: "/projects/tactiq.png",
-    status: { de: "Full-Stack · Echtzeit-Demo", en: "Full-stack · Real-time demo" },
-    role: { de: "Produktkonzept, Datenvisualisierung und Full-Stack-Umsetzung", en: "Product concept, data visualisation and full-stack implementation" },
-    challenge: { de: "Komplexe Live-Spieldaten mussten schnell erfassbar und für taktische Entscheidungen nutzbar werden.", en: "Complex live match data needed to become quickly understandable and useful for tactical decisions." },
-    solution: { de: "Ein Echtzeit-Dashboard verbindet Match-Replay, erklärbare Insights, Passing Networks und ein interaktives Taktik-Board.", en: "A real-time dashboard combines match replay, explainable insights, passing networks and an interactive tactics board." },
+    status: { de: "Online-Demo mit Beispieldaten", en: "Online demo with sample data" },
+    role: { de: "Konzept, Diagramme, Backend und Frontend", en: "Concept, charts, backend and frontend" },
+    challenge: { de: "Während eines Spiels ändern sich die Zahlen laufend. Das Trainerteam braucht daraus wenige klare Aussagen.", en: "Numbers keep changing during a match. The coaching staff needs a few clear statements from them." },
+    solution: { de: "Ein Python-Backend schickt neue Werte direkt an die Oberfläche. Jede Empfehlung zeigt, auf welchen Zahlen sie beruht.", en: "A Python backend pushes new values straight to the interface. Every recommendation shows the numbers behind it." },
     evidence: [
       { de: "FastAPI und WebSockets", en: "FastAPI and WebSockets" },
-      { de: "Erklärbare Coach-Insights", en: "Explainable coach insights" },
+      { de: "Empfehlungen mit Begründung", en: "Recommendations with reasons" },
       { de: "Tests mit pytest und node:test", en: "Tests with pytest and node:test" },
     ],
   },
-  { id: "novavoice", title: "NovaVoice", description: { de: "KI-Telefonie-Dashboard mit Transkripten, Zusammenfassungen und Analytics.", en: "AI telephony dashboard with transcripts, summaries and analytics." }, stack: ["Next.js", "TypeScript", "Recharts", "Gemini API"], liveUrl: "https://novavoice-app.pages.dev", githubUrl: "https://github.com/ELHoucineEzzariba/NovaVoice", featured: false, accent: "#f43f5e", icon: "voice", image: "/projects/novavoice.png", status: { de: "Live-Demo", en: "Live demo" } },
-  { id: "elpolloloco", title: "El Pollo Loco", description: { de: "Browser-Spiel mit Spiellogik, Animationen, Kollisionserkennung und Gegner-KI.", en: "Browser game with game logic, animations, collision detection and enemy AI." }, stack: ["JavaScript", "HTML", "CSS"], liveUrl: "https://elpolloloco.pages.dev", githubUrl: "https://github.com/ELHoucineEzzariba/EL-Pollo-Loco", featured: false, accent: "#f59e0b", icon: "game", image: "/projects/elpolloloco.png", status: { de: "Live-Spiel", en: "Live game" } },
-  { id: "cinenova", title: "CineNova", description: { de: "Streaming-Frontend mit Filmbibliothek, Suche und Detailseiten.", en: "Streaming frontend with movie library, search and detail pages." }, stack: ["Next.js", "TypeScript", "Framer Motion"], githubUrl: "https://github.com/ELHoucineEzzariba/CineNova", featured: false, accent: "#ef4444", icon: "film", image: "/projects/cinenova.png", status: { de: "Quellcode", en: "Source code" } },
-  { id: "novacrm", title: "NovaCRM", description: { de: "CRM-Dashboard für Kunden, Leads und Vertriebsübersichten.", en: "CRM dashboard for customers, leads and sales overviews." }, stack: ["Next.js", "TypeScript", "Recharts"], githubUrl: "https://github.com/ELHoucineEzzariba/NovaCRM", featured: false, accent: "#3b82f6", icon: "crm", image: "/projects/novacrm.png", status: { de: "Quellcode", en: "Source code" } },
-  { id: "nova-ai-builder", title: "Nova AI Builder", description: { de: "Interface-Konzept für die visuelle Erstellung KI-gestützter Anwendungen.", en: "Interface concept for visually building AI-assisted applications." }, stack: ["Next.js", "TypeScript", "Framer Motion"], githubUrl: "https://github.com/ELHoucineEzzariba/NovaAIBuilder", featured: false, accent: "#a855f7", icon: "spark", image: "/projects/nova-ai-builder.png", status: { de: "UI-Prototyp · Quellcode", en: "UI prototype · Source code" } },
-  { id: "novadrive", title: "NovaDrive Motors", description: { de: "Automotive-Webinterface mit hochwertiger Produktinszenierung.", en: "Automotive web interface with premium product presentation." }, stack: ["Next.js", "TypeScript", "Recharts"], githubUrl: "https://github.com/ELHoucineEzzariba/NovaDrive", featured: false, accent: "#0ea5e9", icon: "car", image: "/projects/novadrive.png", status: { de: "UI-Prototyp · Quellcode", en: "UI prototype · Source code" } },
-  { id: "speedytl", title: "SpeedyTL", description: { de: "Logistik-Website mit interaktiver 3D-Lkw-Szene.", en: "Logistics website with an interactive 3D truck scene." }, stack: ["Next.js", "TypeScript", "Three.js", "Tailwind CSS"], githubUrl: "https://github.com/ELHoucineEzzariba/SpeedyTL", featured: false, accent: "#fb923c", icon: "truck", image: "/projects/speedytl.png", status: { de: "Quellcode", en: "Source code" } },
+  { id: "novavoice", title: "NovaVoice", description: { de: "Dashboard für Telefonate mit Mitschrift, KI-Zusammenfassung und Auswertung.", en: "Dashboard for phone calls with transcript, AI summary and analysis." }, stack: ["Next.js", "TypeScript", "Recharts", "Gemini API"], liveUrl: "https://novavoice-app.pages.dev", githubUrl: "https://github.com/ELHoucineEzzariba/NovaVoice", featured: false, image: "/projects/novavoice.png", status: { de: "Online-Demo", en: "Online demo" } },
+  { id: "elpolloloco", title: "El Pollo Loco", description: { de: "Browser-Spiel mit Spiellogik, Animationen, Kollisionserkennung und Gegner-KI.", en: "Browser game with game logic, animations, collision detection and enemy AI." }, stack: ["JavaScript", "HTML", "CSS"], liveUrl: "https://elpolloloco.pages.dev", githubUrl: "https://github.com/ELHoucineEzzariba/EL-Pollo-Loco", featured: false, image: "/projects/elpolloloco.png", status: { de: "Im Browser spielbar", en: "Playable in the browser" } },
+  { id: "cinenova", title: "CineNova", description: { de: "Streaming-Frontend mit Filmbibliothek, Suche und Detailseiten.", en: "Streaming frontend with movie library, search and detail pages." }, stack: ["Next.js", "TypeScript", "Framer Motion"], githubUrl: "https://github.com/ELHoucineEzzariba/CineNova", featured: false, image: "/projects/cinenova.png", status: { de: "Quellcode öffentlich", en: "Public source code" } },
+  { id: "novacrm", title: "NovaCRM", description: { de: "CRM-Dashboard für Kunden, Leads und Vertriebsübersichten.", en: "CRM dashboard for customers, leads and sales overviews." }, stack: ["Next.js", "TypeScript", "Recharts"], githubUrl: "https://github.com/ELHoucineEzzariba/NovaCRM", featured: false, image: "/projects/novacrm.png", status: { de: "Quellcode öffentlich", en: "Public source code" } },
+  { id: "nova-ai-builder", title: "Nova AI Builder", description: { de: "Oberflächen-Entwurf, um KI-Anwendungen visuell zusammenzustellen.", en: "Interface design for assembling AI applications visually." }, stack: ["Next.js", "TypeScript", "Framer Motion"], githubUrl: "https://github.com/ELHoucineEzzariba/NovaAIBuilder", featured: false, image: "/projects/nova-ai-builder.png", status: { de: "UI-Prototyp", en: "UI prototype" } },
+  { id: "novadrive", title: "NovaDrive Motors", description: { de: "Website-Entwurf für ein Autohaus.", en: "Website design for a car dealership." }, stack: ["Next.js", "TypeScript", "Recharts"], githubUrl: "https://github.com/ELHoucineEzzariba/NovaDrive", featured: false, image: "/projects/novadrive.png", status: { de: "UI-Prototyp", en: "UI prototype" } },
+  { id: "speedytl", title: "SpeedyTL", description: { de: "Logistik-Website mit interaktiver 3D-Lkw-Szene.", en: "Logistics website with an interactive 3D truck scene." }, stack: ["Next.js", "TypeScript", "Three.js", "Tailwind CSS"], githubUrl: "https://github.com/ELHoucineEzzariba/SpeedyTL", featured: false, image: "/projects/speedytl.png", status: { de: "Quellcode öffentlich", en: "Public source code" } },
 ];
 
-export const featuredProjects = projects.filter((project) => project.featured);
+export const featuredProjects = ["clubos", "novalearn", "tactiq", "novaflow"].flatMap(
+  (id) => projects.filter((project) => project.id === id),
+);
 export const otherProjects = projects.filter((project) => !project.featured);

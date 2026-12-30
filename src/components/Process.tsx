@@ -1,54 +1,19 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { translations, type Language } from "@/data/site";
 
-type ProcessProps = {
-  lang: Language;
-};
-
-export function Process({ lang }: ProcessProps) {
+export function Process({ lang }: { lang: Language }) {
   const t = translations[lang].process;
 
   return (
-    <section className="relative py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <span className="section-tag">{t.tag}</span>
-          <h2 className="mt-4 font-[family-name:var(--font-syne)] text-3xl font-bold tracking-tight sm:text-4xl">
-            {t.title}
-          </h2>
-        </motion.div>
-
-        <div className="process-list">
-          {t.steps.map((step, i) => (
-            <motion.div
-              key={step.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, margin: "-30px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="process-step"
-            >
-              <div className="process-number">
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <h3 className="font-[family-name:var(--font-syne)] font-semibold">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                {step.desc}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <section className="page pb-16 md:pb-24">
+      <h2 className="text-2xl font-medium leading-8 tracking-[-0.01em]">{t.title}</h2>
+      <ol className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {t.steps.map((step) => (
+          <li key={step.title}>
+            <h3 className="bpmn-task h-12 w-fit px-4 text-[15px] font-medium">{step.title}</h3>
+            <p className="mt-3 text-[15px] leading-6 text-secondary">{step.desc}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

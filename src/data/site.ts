@@ -1,331 +1,253 @@
 export const SITE = {
-  name: "Elhoucine Ezzariba",
-  shortName: "Ezzariba",
-  role: "Software & AI · Wirtschaftsinformatik",
+  name: "El Houcine Ezzariba",
+  role: "Wirtschaftsinformatik, Software und Prozesse",
   email: "el.ezzariba@gmail.com",
-  location: "Sankt Augustin · Köln/Bonn",
+  location: "Sankt Augustin, Raum Köln/Bonn",
   githubUrl: "https://github.com/ELHoucineEzzariba",
   linkedinUrl: "https://linkedin.com/in/el-houcine-ezzariba-97593a252",
   cvUrl: "/El_Houcine_Ezzariba_Lebenslauf_Software_AI.pdf",
   cvWordUrl: "/El_Houcine_Ezzariba_Lebenslauf_Software_AI.docx",
-  domain: "ezzariba.com",
+  cvPreviewUrl: "/El_Houcine_Ezzariba_Lebenslauf_Software_AI_preview.png",
   url: "https://ezzariba.com",
-  baseDemoUrl: "https://ezzariba.com",
 } as const;
 
 export type Language = "de" | "en";
 
-export const translations = {
+/** Beteiligte im Prozessdiagramm, von oben nach unten. */
+export type Lane = "user" | "app" | "model";
+
+type ProcessStep = { lane: Lane; label: string };
+type Pair = { label: string; value: string };
+
+type Copy = {
+  nav: { about: string; work: string; skills: string; resume: string; contact: string; open: string; close: string; language: string };
+  hero: { title: string; subtitle: string; ctaPrimary: string; ctaSecondary: string; portraitAlt: string };
+  diagram: { title: string; caption: string; replay: string; start: string; end: string; lanes: Record<Lane, string>; steps: ProcessStep[] };
+  about: { title: string; text: string; facts: Pair[] };
+  work: {
+    title: string; subtitle: string; choose: string;
+    challenge: string; solution: string; contribution: string; evidence: string; stack: string;
+    liveDemo: string; sourceCode: string; screenshotOf: string;
+    more: string; filterLabel: string; allRepos: string;
+    filters: { all: string; ai: string; data: string; software: string; frontend: string };
+  };
+  access: { title: string; note: string; choose: string; none: string };
+  skills: { title: string; subtitle: string; groups: Pair[] };
+  process: { title: string; steps: { title: string; desc: string }[] };
+  resume: { title: string; subtitle: string; stations: { period: string; title: string; place: string }[]; pdf: string; word: string; previewAlt: string };
+  contact: { title: string; subtitle: string; email: string; cv: string };
+  footer: { nav: string; imprint: string; privacy: string; built: string };
+};
+
+export const translations: Record<Language, Copy> = {
   de: {
-    nav: {
-      about: "Profil",
-      featured: "Arbeiten",
-      skills: "Skills",
-      resume: "Lebenslauf",
-      contact: "Kontakt",
-    },
+    nav: { about: "Profil", work: "Projekte", skills: "Kenntnisse", resume: "Lebenslauf", contact: "Kontakt", open: "Menü öffnen", close: "Menü schließen", language: "Sprache" },
     hero: {
-      badge: "Offen für Werkstudent · Teilzeit · Vollzeit",
-      title: "AI, die nicht im Prompt endet —",
-      titleAccent: "sondern zum Produkt wird.",
+      title: "Erst Buchhaltung und Vertrieb, jetzt Software",
       subtitle:
-        "Wirtschaftsinformatik-Student an der TH Köln mit Fokus auf Softwareentwicklung und KI-Integration. Ich baue Web-Anwendungen mit generativer KI, modernen Frontends und Datenanalyse — vom Prototyp bis zum Deployment.",
-      ctaPrimary: "Ausgewählte Arbeiten",
-      ctaSecondary: "Lebenslauf laden",
-      stats: {
-        projects: "Projekte",
-        featured: "Fallstudien",
-        stack: "Live-Demos",
-      },
+        "Ich bin El Houcine Ezzariba, studiere Wirtschaftsinformatik an der TH Köln und entwickle Web-Anwendungen mit TypeScript und Python. Ich suche eine Werkstudentenstelle im Raum Köln/Bonn.",
+      ctaPrimary: "Projekte ansehen",
+      ctaSecondary: "Lebenslauf (PDF)",
+      portraitAlt: "Porträt von El Houcine Ezzariba",
     },
-    about: {
-      tag: "01 — Profil",
-      title: "AI trifft Software Engineering und Produktverständnis.",
-      text: "Ich studiere Wirtschaftsinformatik an der TH Köln und entwickle AI-gestützte Anwendungen an der Schnittstelle von Frontend, Daten und Geschäftsprozessen. Meine Arbeit reicht von der Anforderungsanalyse und UI-Konzeption über LLM- und API-Integration bis zur typisierten Implementierung und Veröffentlichung.",
-      highlights: [
-        { label: "Studium", value: "Wirtschaftsinformatik · TH Köln" },
-        { label: "Fokus", value: "TypeScript · React · Python · KI-APIs" },
-        { label: "Stärke", value: "Frontend · Daten · KI-Integration" },
-        { label: "Verfügbar", value: "Werkstudent · Teilzeit · Vollzeit" },
+    diagram: {
+      title: "So beantwortet mein Projekt NovaLearn eine Frage zum Skript",
+      caption: "Vereinfachtes Prozessdiagramm nach BPMN",
+      replay: "Ablauf abspielen",
+      start: "Start",
+      end: "Ende",
+      lanes: { user: "Nutzer", app: "Anwendung", model: "Gemini" },
+      steps: [
+        { lane: "user", label: "PDF hochladen" },
+        { lane: "app", label: "Text in Abschnitte teilen" },
+        { lane: "user", label: "Frage stellen" },
+        { lane: "app", label: "Passende Abschnitte suchen" },
+        { lane: "model", label: "Antwort formulieren" },
+        { lane: "user", label: "Antwort mit Seitenangabe lesen" },
       ],
     },
-    featured: {
-      tag: "02 — Ausgewählte Arbeiten",
-      title: "Drei Projekte, die meinen Ansatz belegen.",
-      subtitle:
-        "Keine lose Projektsammlung: Diese Fallstudien zeigen, wie ich Daten, AI und Software Engineering zu nutzbaren Produkten verbinde.",
+    about: {
+      title: "Ich kenne die Fachabteilung und den Code",
+      text: "In Marokko habe ich Managementtechniken mit Schwerpunkt Informatik und Buchführung gelernt und danach als Gründungsberater Budgets und Berichte für Kunden erstellt. In Deutschland habe ich als Werkstudent bei UniCredit im Vertrieb gearbeitet. Heute studiere ich Wirtschaftsinformatik und baue eigene Anwendungen, von der Anforderung bis zur Veröffentlichung.",
+      facts: [
+        { label: "Studium", value: "B.Sc. Wirtschaftsinformatik, TH Köln" },
+        { label: "Schwerpunkte", value: "Softwareentwicklung, Daten, Geschäftsprozesse" },
+        { label: "Sprachen", value: "Deutsch C1, Arabisch Muttersprache, Französisch B1, Englisch A2" },
+        { label: "Verfügbar", value: "Bis zu 20 Stunden pro Woche, Homeoffice möglich" },
+      ],
     },
-    other: {
-      tag: "03 — Weitere Projekte",
-      title: "Weitere öffentliche Projekte.",
-      subtitle:
-        "Live-Anwendungen und klar gekennzeichnete UI-Prototypen. Alle Repositories sind öffentlich einsehbar.",
+    work: {
+      title: "Vier Projekte im Detail",
+      subtitle: "Eigene Projekte neben dem Studium. Bei jedem steht dabei, womit es gebaut ist und wie weit es ist.",
+      choose: "Projekt auswählen",
+      challenge: "Ausgangslage",
+      solution: "Lösung",
+      contribution: "Mein Beitrag",
+      evidence: "Technische Belege",
+      stack: "Gebaut mit",
+      liveDemo: "Demo öffnen",
+      sourceCode: "Quellcode",
+      screenshotOf: "Screenshot von",
+      more: "Weitere Projekte",
+      filterLabel: "Projekte filtern",
+      allRepos: "Alle Repositories auf GitHub",
+      filters: { all: "Alle", ai: "KI", data: "Daten", software: "Software", frontend: "Frontend" },
+    },
+    access: {
+      title: "Wer sieht was im Verein?",
+      note: "Vereinfacht aus den Zugriffsregeln der Datenbank",
+      choose: "Rolle auswählen",
+      none: "Kein Zugriff",
     },
     skills: {
-      tag: "03 — Skills",
-      title: "Mein Werkzeugkasten.",
-      subtitle: "Technologien und Methoden, die ich täglich einsetze.",
-      categories: [
-        {
-          title: "Frontend Core",
-          items: [
-            "React",
-            "Next.js",
-            "TypeScript",
-            "JavaScript",
-            "HTML5",
-            "CSS3",
-            "Tailwind CSS",
-          ],
-        },
-        {
-          title: "UI & Animation",
-          items: [
-            "Framer Motion",
-            "React Flow",
-            "Recharts",
-            "Responsive Design",
-            "Design Systems",
-            "Three.js",
-          ],
-        },
-        {
-          title: "Backend & Services",
-          items: [
-            "Python",
-            "FastAPI",
-            "WebSockets",
-            "Firebase",
-            "REST APIs",
-            "Google Gemini API",
-            "SQL",
-          ],
-        },
-        {
-          title: "Tools & Workflow",
-          items: [
-            "Git & GitHub",
-            "Cloudflare Pages & Workers",
-            "Testing (Vitest, pytest)",
-            "Figma",
-            "Agile",
-          ],
-        },
+      title: "Womit ich arbeite",
+      subtitle: "Aus dem Studium, dem Beruf und den Projekten auf dieser Seite",
+      groups: [
+        { label: "Programmierung", value: "TypeScript, JavaScript, Python, HTML, CSS" },
+        { label: "Anwendungen", value: "React, Next.js, FastAPI, REST-Schnittstellen, WebSockets" },
+        { label: "Daten", value: "SQL, PostgreSQL, Firebase, Dashboards, Kennzahlen" },
+        { label: "Prozesse", value: "BPMN 2.0, Camunda 8, Anforderungsanalyse" },
+        { label: "KI", value: "Google Gemini, Dokumentensuche mit Quellenangaben (RAG)" },
+        { label: "Betriebswirtschaft", value: "Buchführung, Budgetierung, Reporting, Vertrieb" },
+        { label: "Werkzeuge", value: "Git, GitHub Actions, Vitest, pytest, Figma, MS Office" },
       ],
     },
     process: {
-      tag: "04 — Arbeitsweise",
-      title: "So arbeite ich.",
+      title: "So gehe ich vor",
       steps: [
-        {
-          title: "Verstehen",
-          desc: "Anforderungen klären, User Flows skizzieren, technische Machbarkeit prüfen.",
-        },
-        {
-          title: "Designen",
-          desc: "Wireframes, UI-Konzept, Komponenten-Architektur und Design Tokens.",
-        },
-        {
-          title: "Entwickeln",
-          desc: "Komponentenbasiert, typisiert, testbar — mit modernen Best Practices.",
-        },
-        {
-          title: "Liefern",
-          desc: "Deployment, Performance-Check, responsive Testing und Iteration.",
-        },
+        { title: "Verstehen", desc: "Ablauf aufzeichnen, Beteiligte klären und Anforderungen in Aufgaben übersetzen" },
+        { title: "Entwerfen", desc: "Datenmodell festlegen und die Oberfläche skizzieren, bevor Code entsteht" },
+        { title: "Entwickeln", desc: "In kleinen Schritten bauen und die Kernlogik mit Tests absichern" },
+        { title: "Veröffentlichen", desc: "Online stellen, auf Handy und Desktop prüfen und nachbessern" },
       ],
     },
     resume: {
-      tag: "05 — Lebenslauf",
-      title: "Mehr als eine Liste von Stationen.",
-      subtitle:
-        "Mein Profil verbindet KI-Integration, moderne Softwareentwicklung und Datenanalyse mit Wirtschaftsinformatik und praktischer Prozesserfahrung.",
-      status: "Aktueller Stand · August 2026",
-      role: "Software & AI · Frontend · Datenanalyse",
-      facts: [
-        { label: "Suche", value: "Werkstudent · Software & AI · Köln/Bonn" },
-        { label: "Studium", value: "B.Sc. Wirtschaftsinformatik · TH Köln" },
-        { label: "Praxis", value: "AI-Assistenten · Web-Apps · Dashboards" },
+      title: "Lebenslauf in Kürze",
+      subtitle: "Eine Auswahl meiner Stationen. Vollständig steht alles im PDF.",
+      stations: [
+        { period: "seit 09/2024", title: "B.Sc. Wirtschaftsinformatik", place: "Technische Hochschule Köln" },
+        { period: "05/2024 bis 08/2024", title: "Werkstudent Outbound-Vertrieb", place: "UniCredit Direct Services, München" },
+        { period: "seit 02/2024", title: "Zertifikatsprogramm Full-Stack Development", place: "Developer Akademie, München" },
+        { period: "09/2022 bis 01/2024", title: "Studium Digital Business", place: "Technische Hochschule Ingolstadt" },
+        { period: "09/2019 bis 06/2020", title: "Gründungsberater", place: "Fidumagec GmbH, Kénitra" },
+        { period: "06/2018 bis 08/2018", title: "Praktikum Accounting", place: "Fidumagec GmbH, Kénitra" },
+        { period: "09/2017 bis 06/2019", title: "Hochschuldiplom Managementtechniken", place: "Hochschule für Technologie, Meknès" },
       ],
-      proofTitle: "Mein roter Faden",
-      proof:
-        "Ich übersetze AI-Funktionen und Daten in Anwendungen, die Menschen tatsächlich nutzen können. Frontend, Softwarelogik und Analyse sind für mich keine getrennten Bereiche, sondern Teile eines vollständigen digitalen Produkts.",
-      pdf: "PDF ansehen",
+      pdf: "PDF öffnen",
       word: "Word herunterladen",
-      previewAlt: "Vorschau des Lebenslaufs von Elhoucine Ezzariba",
+      previewAlt: "Vorschau der ersten Seite des Lebenslaufs",
     },
     contact: {
-      tag: "06 — Kontakt",
-      title: "Lassen Sie uns sprechen.",
-      subtitle:
-        "Ich suche eine Position im AI-Umfeld — von Software Engineering und Frontend bis Datenanalyse und Automatisierung. Ob Werkstudent, Teilzeit oder Vollzeit: Ich freue mich auf Ihre Nachricht.",
-      email: "E-Mail senden",
-      cv: "Lebenslauf",
-      cvSoon: "",
+      title: "Ich suche eine Werkstudentenstelle in IT, Daten oder Prozessen",
+      subtitle: "Bis zu 20 Stunden pro Woche neben dem Studium, im Raum Köln/Bonn oder im Homeoffice. Schreiben Sie mir gern eine E-Mail.",
+      email: "E-Mail schreiben",
+      cv: "Lebenslauf (PDF)",
     },
-    footer: "Gebaut mit Next.js, React & TypeScript",
-    liveDemo: "Live-Demo",
-    sourceCode: "Quellcode",
-    caseRole: "Mein Beitrag",
-    caseChallenge: "Aufgabe",
-    caseSolution: "Lösung",
-    frontendOnly: "Projekt",
-    featuredBadge: "Fallstudie",
+    footer: { nav: "Links im Seitenende", imprint: "Impressum", privacy: "Datenschutz", built: "Gebaut mit Next.js und Magic UI" },
   },
   en: {
-    nav: {
-      about: "About",
-      featured: "Work",
-      skills: "Skills",
-      resume: "Resume",
-      contact: "Contact",
-    },
+    nav: { about: "Profile", work: "Projects", skills: "Skills", resume: "Resume", contact: "Contact", open: "Open menu", close: "Close menu", language: "Language" },
     hero: {
-      badge: "Open for Working Student · Part-Time · Full-Time",
-      title: "AI that does not end with a prompt —",
-      titleAccent: "but becomes a product.",
+      title: "Accounting and sales first, now software",
       subtitle:
-        "Business Informatics student at TH Köln focused on software development and AI integration. I build web applications with generative AI, modern frontends and data analytics — from prototype to deployment.",
-      ctaPrimary: "Selected work",
-      ctaSecondary: "Download resume",
-      stats: {
-        projects: "Projects",
-        featured: "Case Studies",
-        stack: "Live Demos",
-      },
+        "I am El Houcine Ezzariba. I study Business Informatics at TH Köln and build web applications with TypeScript and Python. I am looking for a working student position in the Cologne/Bonn area.",
+      ctaPrimary: "View projects",
+      ctaSecondary: "Resume (PDF, German)",
+      portraitAlt: "Portrait of El Houcine Ezzariba",
     },
-    about: {
-      tag: "01 — Profile",
-      title: "AI meets software engineering and product thinking.",
-      text: "I study Business Informatics at TH Köln and build AI-enabled applications at the intersection of frontend, data and business processes. My work spans requirements analysis and UI concepts through LLM and API integration, typed implementation and deployment.",
-      highlights: [
-        { label: "Education", value: "Business Informatics · TH Köln" },
-        { label: "Focus", value: "TypeScript · React · Python · AI APIs" },
-        { label: "Strength", value: "Frontend · Data · AI Integration" },
-        { label: "Available", value: "Working Student · Part-Time · Full-Time" },
+    diagram: {
+      title: "How my project NovaLearn answers a question about lecture notes",
+      caption: "Simplified process diagram based on BPMN",
+      replay: "Play process",
+      start: "Start",
+      end: "End",
+      lanes: { user: "User", app: "Application", model: "Gemini" },
+      steps: [
+        { lane: "user", label: "Upload PDF" },
+        { lane: "app", label: "Split text into sections" },
+        { lane: "user", label: "Ask a question" },
+        { lane: "app", label: "Find matching sections" },
+        { lane: "model", label: "Write the answer" },
+        { lane: "user", label: "Read answer with page number" },
       ],
     },
-    featured: {
-      tag: "02 — Selected work",
-      title: "Three projects that prove my approach.",
-      subtitle:
-        "Not a loose project collection: these case studies show how I connect data, AI and software engineering into usable products.",
+    about: {
+      title: "I know the business side and the code",
+      text: "In Morocco I studied management techniques with a focus on computing and accounting, then prepared budgets and reports for clients as a start-up consultant. In Germany I worked in sales at UniCredit as a working student. Today I study Business Informatics and build my own applications, from requirements to release.",
+      facts: [
+        { label: "Studies", value: "B.Sc. Business Informatics, TH Köln" },
+        { label: "Focus", value: "Software development, data, business processes" },
+        { label: "Languages", value: "German C1, Arabic native, French B1, English A2" },
+        { label: "Available", value: "Up to 20 hours per week, remote work possible" },
+      ],
     },
-    other: {
-      tag: "03 — More Projects",
-      title: "More public projects.",
-      subtitle:
-        "Live applications and clearly labelled UI prototypes. Every repository is publicly accessible.",
+    work: {
+      title: "Four projects in detail",
+      subtitle: "My own projects alongside my studies. Each one states what it is built with and how far along it is.",
+      choose: "Choose a project",
+      challenge: "Starting point",
+      solution: "Solution",
+      contribution: "My contribution",
+      evidence: "Technical evidence",
+      stack: "Built with",
+      liveDemo: "Open demo",
+      sourceCode: "Source code",
+      screenshotOf: "Screenshot of",
+      more: "More projects",
+      filterLabel: "Filter projects",
+      allRepos: "All repositories on GitHub",
+      filters: { all: "All", ai: "AI", data: "Data", software: "Software", frontend: "Frontend" },
+    },
+    access: {
+      title: "Who sees what in the club?",
+      note: "Simplified from the access rules in the database",
+      choose: "Choose a role",
+      none: "No access",
     },
     skills: {
-      tag: "03 — Skills",
-      title: "My toolkit.",
-      subtitle: "Technologies and methods I use daily.",
-      categories: [
-        {
-          title: "Frontend Core",
-          items: [
-            "React",
-            "Next.js",
-            "TypeScript",
-            "JavaScript",
-            "HTML5",
-            "CSS3",
-            "Tailwind CSS",
-          ],
-        },
-        {
-          title: "UI & Animation",
-          items: [
-            "Framer Motion",
-            "React Flow",
-            "Recharts",
-            "Responsive Design",
-            "Design Systems",
-            "Three.js",
-          ],
-        },
-        {
-          title: "Backend & Services",
-          items: [
-            "Python",
-            "FastAPI",
-            "WebSockets",
-            "Firebase",
-            "REST APIs",
-            "Google Gemini API",
-            "SQL",
-          ],
-        },
-        {
-          title: "Tools & Workflow",
-          items: [
-            "Git & GitHub",
-            "Cloudflare Pages & Workers",
-            "Testing (Vitest, pytest)",
-            "Figma",
-            "Agile",
-          ],
-        },
+      title: "What I work with",
+      subtitle: "From my studies, my jobs and the projects on this page",
+      groups: [
+        { label: "Programming", value: "TypeScript, JavaScript, Python, HTML, CSS" },
+        { label: "Applications", value: "React, Next.js, FastAPI, REST APIs, WebSockets" },
+        { label: "Data", value: "SQL, PostgreSQL, Firebase, dashboards, key figures" },
+        { label: "Processes", value: "BPMN 2.0, Camunda 8, requirements analysis" },
+        { label: "AI", value: "Google Gemini, document search with sources (RAG)" },
+        { label: "Business", value: "Accounting, budgeting, reporting, sales" },
+        { label: "Tools", value: "Git, GitHub Actions, Vitest, pytest, Figma, MS Office" },
       ],
     },
     process: {
-      tag: "04 — Process",
-      title: "How I work.",
+      title: "How I work",
       steps: [
-        {
-          title: "Understand",
-          desc: "Clarify requirements, sketch user flows, assess technical feasibility.",
-        },
-        {
-          title: "Design",
-          desc: "Wireframes, UI concept, component architecture and design tokens.",
-        },
-        {
-          title: "Build",
-          desc: "Component-based, typed, testable — with modern best practices.",
-        },
-        {
-          title: "Ship",
-          desc: "Deployment, performance check, responsive testing and iteration.",
-        },
+        { title: "Understand", desc: "Map the process, clarify who is involved and turn requirements into tasks" },
+        { title: "Design", desc: "Define the data model and sketch the interface before writing code" },
+        { title: "Build", desc: "Work in small steps and cover the core logic with tests" },
+        { title: "Release", desc: "Put it online, check it on phone and desktop and improve it" },
       ],
     },
     resume: {
-      tag: "05 — Resume",
-      title: "More than a list of positions.",
-      subtitle:
-        "My profile combines AI integration, modern software development and data analytics with Business Informatics and hands-on process experience.",
-      status: "Current version · August 2026",
-      role: "Software & AI · Frontend · Data Analytics",
-      facts: [
-        { label: "Looking for", value: "Working student · Software & AI · Cologne/Bonn" },
-        { label: "Studies", value: "B.Sc. Business Informatics · TH Köln" },
-        { label: "Practice", value: "AI assistants · Web apps · Dashboards" },
+      title: "Resume in brief",
+      subtitle: "A selection of my stations. The PDF, in German, has the full list.",
+      stations: [
+        { period: "since 09/2024", title: "B.Sc. Business Informatics", place: "TH Köln" },
+        { period: "05/2024 to 08/2024", title: "Working student, outbound sales", place: "UniCredit Direct Services, Munich" },
+        { period: "since 02/2024", title: "Certificate programme, full-stack development", place: "Developer Akademie, Munich" },
+        { period: "09/2022 to 01/2024", title: "Digital Business studies", place: "Technische Hochschule Ingolstadt" },
+        { period: "09/2019 to 06/2020", title: "Start-up consultant", place: "Fidumagec GmbH, Kénitra" },
+        { period: "06/2018 to 08/2018", title: "Accounting internship", place: "Fidumagec GmbH, Kénitra" },
+        { period: "09/2017 to 06/2019", title: "Diploma in management techniques", place: "School of Technology, Meknès" },
       ],
-      proofTitle: "The common thread",
-      proof:
-        "I translate AI capabilities and data into applications people can actually use. Frontend, software logic and analytics are not separate disciplines to me, but parts of a complete digital product.",
-      pdf: "View PDF",
+      pdf: "Open PDF",
       word: "Download Word",
-      previewAlt: "Preview of Elhoucine Ezzariba's resume",
+      previewAlt: "Preview of the first page of the resume",
     },
     contact: {
-      tag: "06 — Contact",
-      title: "Let's talk.",
-      subtitle:
-        "I am looking for a role in AI — spanning software engineering, frontend, data analytics and automation. Working student, part-time or full-time: I would love to hear from you.",
-      email: "Send email",
-      cv: "Resume",
-      cvSoon: "",
+      title: "I am looking for a working student position in IT, data or processes",
+      subtitle: "Up to 20 hours per week alongside my studies, in the Cologne/Bonn area or remotely. Feel free to send me an email.",
+      email: "Write an email",
+      cv: "Resume (PDF)",
     },
-    footer: "Built with Next.js, React & TypeScript",
-    liveDemo: "Live demo",
-    sourceCode: "Source code",
-    caseRole: "My contribution",
-    caseChallenge: "Challenge",
-    caseSolution: "Solution",
-    frontendOnly: "Project",
-    featuredBadge: "Case study",
+    footer: { nav: "Footer links", imprint: "Legal notice", privacy: "Privacy", built: "Built with Next.js and Magic UI" },
   },
-} as const;
+};

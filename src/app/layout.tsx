@@ -1,24 +1,14 @@
 import type { Metadata } from "next";
-import { Archivo, Space_Grotesk } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const archivo = Archivo({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ezzariba.com"),
-  title: "Elhoucine Ezzariba — Software & AI · Wirtschaftsinformatik",
+  title: "El Houcine Ezzariba, Wirtschaftsinformatik und Softwareentwicklung",
   description:
-    "Portfolio von Elhoucine Ezzariba — Wirtschaftsinformatik-Student (TH Köln) mit Fokus auf Softwareentwicklung, KI-Integration, React, Next.js, TypeScript und Python.",
+    "Student der Wirtschaftsinformatik an der TH Köln mit kaufmännischem Hintergrund. Projekte mit TypeScript, Python und PostgreSQL. Sucht eine Werkstudentenstelle im Raum Köln/Bonn.",
   keywords: [
     "Werkstudent Softwareentwicklung",
     "Wirtschaftsinformatik",
@@ -26,14 +16,15 @@ export const metadata: Metadata = {
     "React",
     "Next.js",
     "TypeScript",
-    "Portfolio",
+    "BPMN",
+    "PostgreSQL",
     "Sankt Augustin",
     "Köln/Bonn",
   ],
   openGraph: {
-    title: "Elhoucine Ezzariba — Software & AI · Wirtschaftsinformatik",
+    title: "El Houcine Ezzariba, Wirtschaftsinformatik und Softwareentwicklung",
     description:
-      "AI wird zum Produkt. Generative KI · React · Python · Datenanalyse · Live-Demos",
+      "Erst Buchhaltung und Vertrieb, jetzt Software. Projekte, Lebenslauf und Kontakt.",
     type: "website",
     locale: "de_DE",
     url: "https://ezzariba.com",
@@ -48,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={`${spaceGrotesk.variable} ${archivo.variable}`}>
+    <html lang="de" className={archivo.variable}>
       <body className="min-h-screen antialiased">
         <a href="#main-content" className="skip-link">Zum Hauptinhalt</a>
         {children}

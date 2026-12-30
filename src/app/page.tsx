@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -15,9 +16,12 @@ import type { Language } from "@/data/site";
 export default function Home() {
   const [lang, setLang] = useState<Language>("de");
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
-    <>
-      <div className="grain" aria-hidden="true" />
+    <MotionConfig reducedMotion="user">
       <Navbar lang={lang} onLangChange={setLang} />
       <main id="main-content">
         <Hero lang={lang} />
@@ -29,6 +33,6 @@ export default function Home() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
-    </>
+    </MotionConfig>
   );
 }
