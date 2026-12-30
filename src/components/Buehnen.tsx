@@ -251,7 +251,7 @@ export function Tactiq({ t, demo, code }: { t: Copy["tactiq"]; demo: string; cod
 
 /* ClubOS */
 
-export function Clubos({ t, lang }: { t: Copy["clubos"]; lang: Language }) {
+export function Clubos({ t, lang, demo }: { t: Copy["clubos"]; lang: Language; demo: string }) {
   const [rolle, setRolle] = useState<Role>("eltern");
   const sichtbar = accessRules.filter((r) => r.access[rolle]).length;
 
@@ -281,7 +281,15 @@ export function Clubos({ t, lang }: { t: Copy["clubos"]; lang: Language }) {
           })}
         </ul>
       </div>
-      <Fakten punkte={t.punkte} details={t.details} />
+      <div className="bildpaar clubosbilder">
+        <Image src="/projects/clubos-trainer.webp" alt={t.bild} width={2000} height={1250} />
+        <Image src="/projects/clubos-eltern.webp" alt={t.bild2} width={780} height={1600} />
+      </div>
+      <Fakten punkte={t.punkte} details={t.details}>
+        <p className="knoepfe">
+          <a className="knopf" href="https://clubos-verein.vercel.app/demo" target="_blank" rel="noopener noreferrer" aria-label={`${demo}: ${t.titel}`}>{demo}</a>
+        </p>
+      </Fakten>
     </article>
   );
 }

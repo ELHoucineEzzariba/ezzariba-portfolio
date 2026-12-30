@@ -29,7 +29,7 @@ export default function Home() {
           <WoHakts t={t.woHakts} demo={t.demo} code={t.code} />
           <ReichtDas t={t.reichtDas} demo={t.demo} code={t.code} />
           <Tactiq t={t.tactiq} demo={t.demo} code={t.code} />
-          <Clubos t={t.clubos} lang={lang} />
+          <Clubos t={t.clubos} lang={lang} demo={t.demo} />
         </section>
 
         <section className="weitere abschnitt" aria-labelledby="weitere-titel">

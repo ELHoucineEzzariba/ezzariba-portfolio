@@ -68,7 +68,7 @@ export const ringBilder = [
   { bild: "/projects/stimmtso-fehler.webp", ziel: "stimmtso", name: "Stimmt so" },
   { bild: "/projects/tactiq-heatmap.webp", ziel: "tactiq", name: "TactiQ" },
   { bild: "/projects/elpolloloco.webp", ziel: "elpolloloco", name: "El Pollo Loco" },
-  { bild: "/projects/clubos-rechte.webp", ziel: "clubos", name: "ClubOS" },
+  { bild: "/projects/clubos-trainer.webp", ziel: "clubos", name: "ClubOS" },
   { bild: "/projects/speedytl.webp", ziel: "speedytl", name: "SpeedyTL" },
   { bild: "/projects/wohakts.webp", ziel: "wohakts", name: "Wo hakt’s?" },
   { bild: "/projects/reichtdas.webp", ziel: "reichtdas", name: "Reicht das?" },

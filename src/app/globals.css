@@ -275,3 +275,11 @@ h2 { font-size: clamp(40px, 6.6vw, 104px); }
 .legal-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 32px; font-size: 16px; }
 .legal-meta nav { display: flex; flex-wrap: wrap; gap: 16px; }
 @media (max-width: 639px) { .legal-content section { grid-template-columns: 1fr; } .legal-content section > *, .legal-content h2 { grid-column: 1; grid-row: auto; } }
+
+/* PC und Handy sind gleich hoch, deshalb teilen sich beide die Breite. */
+.clubosbilder { grid-template-columns: 1280fr 390fr; }
+.clubosbilder img { height: 100%; }
+@media (max-width: 700px) {
+  .clubosbilder { grid-template-columns: minmax(0, 1fr); }
+  .clubosbilder img:last-child { display: none; }
+}
