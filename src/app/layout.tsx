@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "El Houcine Ezzariba, Wirtschaftsinformatik und Softwareentwicklung",
     description:
-      "Web-Apps von der Datenbank bis zur Oberfläche. Projekte zum Ausprobieren, Werdegang und Kontakt.",
+      "Web-Apps von der Datenbank bis zur Oberfläche. Projekte zum Ausprobieren, Lebenslauf und Kontakt.",
     type: "website",
     locale: "de_DE",
     url: "https://ezzariba.com",
