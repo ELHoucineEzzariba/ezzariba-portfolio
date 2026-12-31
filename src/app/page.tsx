@@ -3,7 +3,7 @@
 import { MotionConfig } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Clubos, ReichtDas, StimmtSo, Tactiq, WoHakts } from "@/components/Buehnen";
+import { Clubos, Join, ReichtDas, StimmtSo, Tactiq, WoHakts } from "@/components/Buehnen";
 import { Koennen } from "@/components/Koennen";
 import { Kontakt } from "@/components/Kontakt";
 import { Hero, Navigation } from "@/components/Kopf";
@@ -26,6 +26,7 @@ export default function Home() {
 
         <section id="projekte" aria-label={t.nav.projekte}>
           <StimmtSo t={t.stimmtSo} demo={t.demo} code={t.code} teil={t.anteil} />
+          <Join t={t.join} code={t.code} teil={t.anteil} />
           <WoHakts t={t.woHakts} demo={t.demo} code={t.code} teil={t.anteil} />
           <ReichtDas t={t.reichtDas} demo={t.demo} code={t.code} teil={t.anteil} />
           <Tactiq t={t.tactiq} demo={t.demo} code={t.code} teil={t.anteil} />

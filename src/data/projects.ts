@@ -54,8 +54,8 @@ export const moreProjects: Project[] = [
     title: "DexScope",
     text: { de: "Pokédex mit Suche auf Deutsch und Englisch, Typfilter und Favoriten.", en: "Pokédex with search in German and English, type filters and favourites." },
     anteil: {
-      de: "Allein umgesetzt, der Code entstand mit Claude.",
-      en: "A solo project, with code written with Claude.",
+      de: "Mein eigenes Übungsprojekt für React und eine fremde Schnittstelle. Der Code entstand mit Claude.",
+      en: "My own practice project for React and a public API. The code was written with Claude.",
     },
     stack: "React, TanStack Query",
     image: "/projects/dexscope-demo.webp",
@@ -72,8 +72,8 @@ export const moreProjects: Project[] = [
       en: "Answers questions about your lecture notes and names the page. The page number comes from code, not from the language model. The demo needs no language model at all and runs in the browser, in German.",
     },
     anteil: {
-      de: "Allein umgesetzt, der Code entstand mit Claude.",
-      en: "A solo project, with code written with Claude.",
+      de: "Mein eigenes Projekt, seit August 2026 in mehreren Schritten ausgebaut. Der Code entstand mit Claude.",
+      en: "My own project, extended in several steps since August 2026. The code was written with Claude.",
     },
     stack: "Next.js, Firebase, Gemini",
     image: "/projects/novalearn-demo.webp",
@@ -93,5 +93,5 @@ export const ringBilder = [
   { bild: "/projects/speedytl-demo.webp", ziel: "speedytl", name: "SpeedyTL" },
   { bild: "/projects/wohakts.webp", ziel: "wohakts", name: "Wo hakt’s?" },
   { bild: "/projects/reichtdas.webp", ziel: "reichtdas", name: "Reicht das?" },
-  { bild: "/projects/dexscope-demo.webp", ziel: "dexscope", name: "DexScope" },
+  { bild: "/projects/join-kontakte.webp", ziel: "join", name: "join" },
 ];

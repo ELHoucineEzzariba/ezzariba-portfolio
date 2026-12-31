@@ -77,6 +77,71 @@ export function StimmtSo({ t, demo, code, teil }: { t: Copy["stimmtSo"]; demo: s
   );
 }
 
+/* join */
+
+/** Unverändert aus contact-Validation.js, damit die Seite denselben Code zeigt, den sie ausführt. */
+const NAMENSREGEL = `function isNameValidValue(nameValue) {
+  const parts = nameValue.split(' ');
+  if (parts.length === 2) {
+    const first = parts[0].trim();
+    const last = parts[1].trim();
+    return first !== '' && last !== '';
+  }
+  return false;
+}`;
+
+function isNameValidValue(nameValue: string) {
+  const parts = nameValue.split(" ");
+  if (parts.length === 2) {
+    const first = parts[0]!.trim();
+    const last = parts[1]!.trim();
+    return first !== "" && last !== "";
+  }
+  return false;
+}
+
+const MEIN_NAME = "El Houcine Ezzariba";
+
+export function Join({ t, code, teil }: { t: Copy["join"]; code: string; teil: string }) {
+  const [name, setName] = useState(MEIN_NAME);
+  const geprueft = name.trim();
+  const gut = isNameValidValue(geprueft);
+
+  return (
+    <article className="projekt" id="join" aria-labelledby="join-titel">
+      <div className="einleitung">
+        <h2 id="join-titel">{t.titel}</h2>
+        <p>{t.text}</p>
+      </div>
+      <div className="buehne join" data-gut={gut || undefined}>
+        <div className="pruefung">
+          <div aria-live="polite" id="join-urteil">
+            <strong>{String(gut)}</strong>
+            <p>{gut ? t.gut : geprueft === MEIN_NAME ? t.dreiTeile : t.schlecht}</p>
+          </div>
+          <div>
+            <label htmlFor="join-name">{t.feld}</label>
+            <input id="join-name" autoComplete="off" spellCheck={false} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} aria-describedby="join-urteil" />
+            <div className="wahl" role="group" aria-label={t.beispiele}>
+              {[MEIN_NAME, "Mia Sommer", "Mia"].map((n) => <button key={n} type="button" aria-pressed={name === n} onClick={() => setName(n)}>{n}</button>)}
+            </div>
+          </div>
+        </div>
+        <figure>
+          <pre tabIndex={0} aria-label={t.code}><code>{NAMENSREGEL}</code></pre>
+          <figcaption>{t.code}</figcaption>
+        </figure>
+      </div>
+      <div className="einzelbild"><Image src="/projects/join-kontakte.webp" alt={t.bild} width={1600} height={900} /></div>
+      <Fakten teil={teil} anteil={t.anteil} punkte={t.punkte} details={t.details}>
+        <p className="knoepfe">
+          <a className="knopf" href="https://github.com/ELHoucineEzzariba/join" target="_blank" rel="noopener noreferrer" aria-label={`${code}: ${t.titel}`}>{code}</a>
+        </p>
+      </Fakten>
+    </article>
+  );
+}
+
 /* Wo hakt's? */
 
 const ENGPASS = [2, 4, -1];
