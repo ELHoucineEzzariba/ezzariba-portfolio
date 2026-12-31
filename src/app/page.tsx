@@ -56,27 +56,6 @@ export default function Home() {
 
         <Koennen t={t.koennen} />
 
-        <div className="hell">
-          <section className="profil abschnitt">
-            <Image src="/profile.png" alt={t.hero.foto} width={443} height={563} />
-            <div>
-              <h2>{t.profil.titel}</h2>
-              <p>{t.profil.text}</p>
-            </div>
-          </section>
-          <section className="werdegang abschnitt" id="werdegang" aria-labelledby="werdegang-titel">
-            <h2 id="werdegang-titel">{t.werdegang.titel}</h2>
-            <ol>
-              {t.werdegang.gruppen.flatMap((g) => g.stationen).map(([zeit, was, wo]) => (
-                <li key={was}><time>{zeit}</time><strong>{was}</strong><span>{wo}</span></li>
-              ))}
-            </ol>
-          </section>
-          <section className="blick abschnitt" aria-labelledby="blick-titel">
-            <h2 id="blick-titel">{t.fakten.titel}</h2>
-            <dl>{t.fakten.zeilen.map(([was, wert]) => <div key={was}><dt>{was}</dt><dd>{wert}</dd></div>)}</dl>
-          </section>
-        </div>
         <Kontakt t={t} />
       </main>
     </MotionConfig>

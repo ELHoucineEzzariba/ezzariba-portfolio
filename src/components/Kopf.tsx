@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { SITE, type Copy, type Language } from "@/data/site";
 import { Ring } from "./Ring";
 
-const ZIELE = ["projekte", "koennen", "werdegang", "kontakt"] as const;
+const ZIELE = ["projekte", "koennen", "kontakt"] as const;
 
 export function Navigation({ t, lang, onLang }: { t: Copy; lang: Language; onLang: (l: Language) => void }) {
   const [offen, setOffen] = useState(false);

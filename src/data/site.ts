@@ -10,18 +10,13 @@ export const SITE = {
 } as const;
 
 const de = {
-  nav: { projekte: "Projekte", koennen: "Können", werdegang: "Werdegang", kontakt: "Kontakt", menue: "Menü", zu: "Schließen", sprache: "Sprache" },
+  nav: { projekte: "Projekte", koennen: "Können", kontakt: "Kontakt", menue: "Menü", zu: "Schließen", sprache: "Sprache" },
   hero: {
     text: "Ich studiere Wirtschaftsinformatik in Köln und baue Web-Apps, von der Datenbank bis zur Oberfläche.",
     suche: "Ich suche eine Werkstudentenstelle im Raum Köln/Bonn.",
     projekte: "Projekte ansehen",
     lebenslauf: "Lebenslauf (PDF)",
-    foto: "Porträt von El Houcine Ezzariba",
     ansehen: "ansehen",
-  },
-  profil: {
-    titel: "Erst Buchhaltung, dann Code",
-    text: "In Marokko habe ich Buchführung gelernt, Gründer bei ihren Budgets beraten und Steuererklärungen vorbereitet. In München habe ich für UniCredit am Telefon Kunden zu Bankthemen betreut. Deshalb frage ich bei jeder Anwendung zuerst, wer damit arbeitet und welche Zahl am Ende stimmen muss.",
   },
   demo: "Demo öffnen",
   code: "Quellcode",
@@ -120,34 +115,6 @@ const de = {
       ["BPMN 2.0", ["Studium"]], ["Camunda 8", ["Studium"]], ["Anforderungen", ["Studium"]], ["User Stories", ["Studium"]], ["Kotlin", ["Studium"]],
     ] as [string, string[]][],
   },
-  werdegang: {
-    titel: "Werdegang",
-    gruppen: [
-      { ort: "Deutschland", stationen: [
-        ["seit 10/2024", "Verkäufer neben dem Studium", "Lidl, Bonn"],
-        ["seit 09/2024", "B.Sc. Wirtschaftsinformatik", "Technische Hochschule Köln"],
-        ["05/2024 bis 08/2024", "Werkstudent Outbound-Vertrieb", "UniCredit Direct Services, München"],
-        ["seit 02/2024", "Zertifikatsprogramm Full-Stack Development", "Developer Akademie, München"],
-        ["09/2022 bis 01/2024", "Studium Digital Business", "Technische Hochschule Ingolstadt"],
-        ["07/2022 bis 02/2024", "Verkäufer im Einzelhandel", "Lidl, Ingolstadt"],
-        ["06/2020 bis 07/2021", "Deutschkurs bis Niveau C1", "Danach Wartezeit bis zur Einschreibung"],
-      ] },
-      { ort: "Marokko", stationen: [
-        ["09/2019 bis 06/2020", "Gründungsberater", "Fidumagec GmbH, Kénitra"],
-        ["06/2018 bis 08/2018", "Praktikum Accounting", "Fidumagec GmbH, Kénitra"],
-        ["09/2017 bis 06/2019", "Hochschuldiplom Managementtechniken", "Hochschule für Technologie, Meknès"],
-      ] },
-    ],
-  },
-  fakten: {
-    titel: "Auf einen Blick",
-    zeilen: [
-      ["Gesucht", "Werkstudentenstelle in IT, Daten oder Prozessen"],
-      ["Umfang", "Bis zu 20 Stunden pro Woche"],
-      ["Ort", "Raum Köln/Bonn oder Homeoffice"],
-      ["Sprachen", "Deutsch C1, Arabisch Muttersprache, Französisch B1, Englisch A2"],
-    ],
-  },
   kontakt: { titel: "Passt das zu Ihrem Team?", text: "Schreiben Sie mir, ich freue mich über jede Nachricht.", kopieren: "Adresse kopieren", kopiert: "Kopiert", schreiben: "E-Mail schreiben" },
   fuss: { impressum: "Impressum", datenschutz: "Datenschutz" },
 };
@@ -155,18 +122,13 @@ const de = {
 export type Copy = typeof de;
 
 const en: Copy = {
-  nav: { projekte: "Projects", koennen: "Skills", werdegang: "Background", kontakt: "Contact", menue: "Menu", zu: "Close", sprache: "Language" },
+  nav: { projekte: "Projects", koennen: "Skills", kontakt: "Contact", menue: "Menu", zu: "Close", sprache: "Language" },
   hero: {
     text: "I study Business Informatics in Cologne and build web apps, from the database to the interface.",
     suche: "I am looking for a working student position in the Cologne/Bonn area.",
     projekte: "See the projects",
     lebenslauf: "Resume (PDF, German)",
-    foto: "Portrait of El Houcine Ezzariba",
     ansehen: "view",
-  },
-  profil: {
-    titel: "Accounting first, then code",
-    text: "In Morocco I learned accounting, advised founders on their budgets and prepared tax returns. In Munich I looked after UniCredit customers on the phone. That is why my first questions about any application are who will work with it and which number has to be right in the end.",
   },
   demo: "Open demo",
   code: "Source code",
@@ -263,34 +225,6 @@ const en: Copy = {
       ["Vitest", ["Stimmt so", "Wo hakt’s?", "Reicht das?", "ClubOS"]], ["JavaScript", ["join"]], ["Git", ["join"]], ["Firebase", ["join", "NovaLearn"]], ["Gemini", ["NovaLearn"]],
       ["Accounting", ["Stimmt so", "Work"]], ["Budgets", ["Reicht das?", "Work"]], ["Excel", ["Reicht das?"]], ["Sales", ["Work"]],
       ["BPMN 2.0", ["Studies"]], ["Camunda 8", ["Studies"]], ["Requirements", ["Studies"]], ["User Stories", ["Studies"]], ["Kotlin", ["Studies"]],
-    ],
-  },
-  werdegang: {
-    titel: "Background",
-    gruppen: [
-      { ort: "Germany", stationen: [
-        ["since 10/2024", "Sales assistant alongside my studies", "Lidl, Bonn"],
-        ["since 09/2024", "B.Sc. Business Informatics", "TH Köln"],
-        ["05/2024 to 08/2024", "Working student, outbound sales", "UniCredit Direct Services, Munich"],
-        ["since 02/2024", "Certificate programme, full-stack development", "Developer Akademie, Munich"],
-        ["09/2022 to 01/2024", "Digital Business studies", "Technische Hochschule Ingolstadt"],
-        ["07/2022 to 02/2024", "Sales assistant", "Lidl, Ingolstadt"],
-        ["06/2020 to 07/2021", "German course up to level C1", "Then waited for the next enrolment period"],
-      ] },
-      { ort: "Morocco", stationen: [
-        ["09/2019 to 06/2020", "Start-up consultant", "Fidumagec GmbH, Kénitra"],
-        ["06/2018 to 08/2018", "Accounting internship", "Fidumagec GmbH, Kénitra"],
-        ["09/2017 to 06/2019", "Diploma in management techniques", "School of Technology, Meknès"],
-      ] },
-    ],
-  },
-  fakten: {
-    titel: "At a glance",
-    zeilen: [
-      ["Looking for", "Working student position in IT, data or processes"],
-      ["Hours", "Up to 20 per week"],
-      ["Place", "Cologne/Bonn area or remote"],
-      ["Languages", "German C1, Arabic native, French B1, English A2"],
     ],
   },
   kontakt: { titel: "A fit for your team?", text: "Write to me, I am happy about every message.", kopieren: "Copy address", kopiert: "Copied", schreiben: "Write an email" },

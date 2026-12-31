@@ -197,23 +197,6 @@ h2 { font-size: clamp(40px, 6.6vw, 104px); }
 .koennen li { transition: opacity 0.25s ease; }
 .koennen li[data-aus] { opacity: 0.16; }
 
-/* Heller Teil: Person und Werdegang */
-.hell { border-radius: clamp(24px, 3.4vw, 52px); background: var(--weiss); color: var(--schwarz); --leise: #5f5f66; --linie: rgb(0 0 0 / 0.14); }
-.profil { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: end; gap: 40px calc(var(--rand) * 1.5); padding-bottom: 0; }
-.profil img { width: 100%; max-width: 400px; aspect-ratio: 1; object-fit: cover; object-position: 50% 6%; border-radius: 28px; background: #c9c9c7; filter: grayscale(1) contrast(1.06); }
-.profil p { max-width: 30em; margin-top: 32px; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.4; letter-spacing: -0.01em; }
-.werdegang { padding-bottom: 0; }
-.werdegang ol { margin-top: clamp(32px, 4vw, 64px); }
-.werdegang li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); align-items: baseline; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--linie); }
-.werdegang time { color: var(--leise); font-variant-numeric: tabular-nums; }
-.werdegang strong { font-size: clamp(21px, 1.9vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
-.blick { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 32px 24px; }
-.blick h2 { font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -0.04em; line-height: 1.05; }
-.blick dl { display: grid; gap: 20px; }
-.blick dl div { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: baseline; gap: 4px 24px; }
-.blick dt { color: var(--leise); }
-.blick dd { font-size: clamp(21px, 1.9vw, 28px); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
-
 /* Kontakt */
 .kontakt { display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 28px; }
 .adresse { margin: clamp(28px, 4vw, 56px) 0 28px; font-size: clamp(25px, 6vw, 96px); font-weight: 500; letter-spacing: -0.055em; line-height: 1.1; text-decoration-thickness: 0.05em; text-underline-offset: 0.14em; }
@@ -248,7 +231,7 @@ h2 { font-size: clamp(40px, 6.6vw, 104px); }
   .nav[data-offen] nav a { min-height: 60px; font-size: 48px; font-weight: 500; letter-spacing: -0.05em; }
   .hero h1 { margin-top: 0; font-size: 19.5vw; }
   .heldentext { flex-direction: column; align-items: flex-start; padding-bottom: 24px; }
-  .einleitung, .fakten, .stimmtso, .join, .clubos, .profil, .blick { grid-template-columns: minmax(0, 1fr); }
+  .einleitung, .fakten, .stimmtso, .join, .clubos { grid-template-columns: minmax(0, 1fr); }
   .stimmtso, .join { min-height: 0; gap: 28px; }
   .join pre { font-size: 12.5px; }
   .pruefung strong { font-size: 32vw; }
@@ -278,8 +261,6 @@ h2 { font-size: clamp(40px, 6.6vw, 104px); }
   .clubos li span:last-child { max-width: 52%; }
   .weitere ul { display: block; }
   .weitere li + li { margin-top: 56px; }
-  .profil img { max-width: 240px; }
-  .werdegang li, .blick dl div { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Impressum und Datenschutz */
