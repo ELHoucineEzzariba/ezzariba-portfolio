@@ -6,7 +6,7 @@ export const SITE = {
   email: "el.ezzariba@gmail.com",
   githubUrl: "https://github.com/ELHoucineEzzariba",
   linkedinUrl: "https://linkedin.com/in/el-houcine-ezzariba-97593a252",
-  cvUrl: "/El_Houcine_Ezzariba_Lebenslauf.pdf?v=577caaac",
+  cvUrl: "/El_Houcine_Ezzariba_Lebenslauf.pdf?v=dbd3467a",
 } as const;
 
 const de = {
