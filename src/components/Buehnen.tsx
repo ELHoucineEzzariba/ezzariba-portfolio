@@ -102,7 +102,7 @@ function isNameValidValue(nameValue: string) {
 
 const MEIN_NAME = "El Houcine Ezzariba";
 
-export function Join({ t, code, teil }: { t: Copy["join"]; code: string; teil: string }) {
+export function Join({ t, demo, code, teil }: { t: Copy["join"]; demo: string; code: string; teil: string }) {
   const [name, setName] = useState(MEIN_NAME);
   const geprueft = name.trim();
   const gut = isNameValidValue(geprueft);
@@ -135,7 +135,8 @@ export function Join({ t, code, teil }: { t: Copy["join"]; code: string; teil: s
       <div className="einzelbild"><Image src="/projects/join-kontakte.webp" alt={t.bild} width={1600} height={900} /></div>
       <Fakten teil={teil} anteil={t.anteil} punkte={t.punkte} details={t.details}>
         <p className="knoepfe">
-          <a className="knopf" href="https://github.com/ELHoucineEzzariba/join" target="_blank" rel="noopener noreferrer" aria-label={`${code}: ${t.titel}`}>{code}</a>
+          <a className="knopf" href="https://join-board.el-ezzariba.workers.dev/summary" target="_blank" rel="noopener noreferrer" aria-label={`${demo}: ${t.titel}`}>{demo}</a>
+          <a className="knopf leise" href="https://github.com/ELHoucineEzzariba/join" target="_blank" rel="noopener noreferrer" aria-label={`${code}: ${t.titel}`}>{code}</a>
         </p>
       </Fakten>
     </article>

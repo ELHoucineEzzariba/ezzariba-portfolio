@@ -26,7 +26,7 @@ export default function Home() {
 
         <section id="projekte" aria-label={t.nav.projekte}>
           <StimmtSo t={t.stimmtSo} demo={t.demo} code={t.code} teil={t.anteil} />
-          <Join t={t.join} code={t.code} teil={t.anteil} />
+          <Join t={t.join} demo={t.demo} code={t.code} teil={t.anteil} />
           <WoHakts t={t.woHakts} demo={t.demo} code={t.code} teil={t.anteil} />
           <ReichtDas t={t.reichtDas} demo={t.demo} code={t.code} teil={t.anteil} />
           <Tactiq t={t.tactiq} demo={t.demo} code={t.code} teil={t.anteil} />
